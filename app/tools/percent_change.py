@@ -18,3 +18,10 @@ def _parse_number(text):
 def _change(old, new):
     """Percentage change from old to new. The old value must not be zero."""
     return (new - old) / abs(old) * 100
+
+
+def _format_number(value):
+    """Show whole numbers without a trailing .0."""
+    if value == int(value):
+        return str(int(value))
+    return f"{value:g}"
