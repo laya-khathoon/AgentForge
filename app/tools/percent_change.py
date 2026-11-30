@@ -13,3 +13,8 @@ def _parse_number(text):
     if value != value or value in (float("inf"), float("-inf")):
         raise ValueError("not a finite number")
     return value
+
+
+def _change(old, new):
+    """Percentage change from old to new. The old value must not be zero."""
+    return (new - old) / abs(old) * 100
