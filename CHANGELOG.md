@@ -2,6 +2,13 @@
 
 Milestones of the build, newest first. The roadmap lives in ROADMAP.md.
 
+## 2026-11-30 - Percent change tool
+
+A seventh safe tool, `percent_change`: gives the percentage increase or
+decrease between two numbers. It refuses a zero start, non-numbers (including
+inf and nan) and oversized input, with offline tests for results, errors, the
+registry and the chat loop.
+
 ## 2026-11-27 - Date difference tool
 
 A sixth safe tool, `date_diff`: counts the days (and weeks) between two
