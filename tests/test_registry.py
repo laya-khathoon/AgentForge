@@ -21,6 +21,10 @@ class RegistryTests(unittest.TestCase):
         self.assertIn("date_diff", TOOLS)
         self.assertIn("1 day later", run_tool("date_diff", "2026-01-01 to 2026-01-02"))
 
+    def test_percent_change_is_registered_and_runs(self):
+        self.assertIn("percent_change", TOOLS)
+        self.assertIn("10% increase", run_tool("percent_change", "10 to 11"))
+
     def test_unknown_tool_is_refused(self):
         with self.assertRaises(ToolError):
             run_tool("delete_everything")
