@@ -86,6 +86,9 @@ Current tools:
 - `date_diff` - argument is `<date> to <date>` with dates as YYYY-MM-DD, for
   example `TOOL: date_diff 2026-11-27 to 2026-12-25`. Replies with the number
   of days (and weeks) between them, and refuses dates that do not exist.
+- `percent_change` - argument is `<old> to <new>`, for example
+  `TOOL: percent_change 80 to 100`. Replies with the percentage increase or
+  decrease, and refuses a start value of zero.
 
 Try them: ask "what time is it?", "what is 128 times 46?", or
 "summarize the README file", "how many words are in this sentence?", or "convert 5 km to miles".
