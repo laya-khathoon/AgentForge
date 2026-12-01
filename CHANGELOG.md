@@ -2,6 +2,15 @@
 
 Milestones of the build, newest first. The roadmap lives in ROADMAP.md.
 
+## 2026-12-01 - Approved actions (Phase 4)
+
+The first tool that changes something: `save_note` creates a new note file
+inside `notes/`. Before it runs, the chat shows the request and the user must
+type yes; anything else cancels and the model is told the user declined. It
+never overwrites, refuses folders and odd names, and limits note size. Write
+tools are listed in `WRITE_TOOLS` and are declined when no approval function is
+given. The tool prompt now names all eight tools. Covered by offline tests.
+
 ## 2026-11-30 - Percent change tool
 
 A seventh safe tool, `percent_change`: gives the percentage increase or

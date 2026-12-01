@@ -14,18 +14,19 @@ No packages, no API key.
 Keep the last ten turns in memory so follow-up questions work.
 `/reset` clears, `/exit` quits.
 
-## Phase 3 - Tools (in progress)
+## Phase 3 - Tools (done)
 
 The model asks for a tool with `TOOL: tool_name argument`; only names in the
 registry can run. Done: `get_current_time`, `calculate`, `read_project_file`
 (read-only, project folder only), `word_count`, `unit_convert`, `date_diff`, `percent_change`. One answer can now chain up to 3 tool calls
 (`MAX_TOOL_CALLS` in `app/agent/tool_chat.py`); after the cap the model must
-answer with the results it has. Next: Phase 4, the first approved write action.
+answer with the results it has. Phase 3 is done.
 
-## Phase 4 - Approved actions
+## Phase 4 - Approved actions (done)
 
-A fourth tool that can change something (for example, write a note file in one
-allowed folder). Every write needs a typed yes from the user first.
+A tool that can change something: `save_note` writes a new note file in
+`notes/`. Every write needs a typed yes from the user first (`WRITE_TOOLS`,
+`app/agent/approval.py`). Next: Phase 5, planning.
 
 ## Phase 5 - Planning
 
