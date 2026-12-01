@@ -1,6 +1,6 @@
 """One answer that may use tools: ask the model, run requested tools, ask again."""
 from app.agent.parser import parse_tool_request
-from app.tools.registry import ToolError, run_tool
+from app.tools.registry import WRITE_TOOLS, ToolError, run_tool
 
 MAX_TOOL_CALLS = 3
 
@@ -17,13 +17,16 @@ TOOL_PROMPT = (
 )
 
 
-def answer_with_tools(chat_fn, messages, model):
+def answer_with_tools(chat_fn, messages, model, approve=None):
     """Return the final reply, chaining up to MAX_TOOL_CALLS tool calls.
 
     Each tool result goes back to the model, so one answer can combine several
     tools (for example read a file, then calculate with its contents). After
     the cap the model is told to answer with what it has, which stops endless
     tool loops without crashing the chat.
+
+    A tool in WRITE_TOOLS runs only if approve(name, argument) returns True.
+    With no approve function, every write is declined.
     """
     conversation = list(messages)
     for _ in range(MAX_TOOL_CALLS):
@@ -33,7 +36,10 @@ def answer_with_tools(chat_fn, messages, model):
             return reply
         name, argument = request
         try:
-            result = run_tool(name, argument)
+            if name in WRITE_TOOLS and not (approve and approve(name, argument)):
+                result = "The user declined, so nothing was changed"
+            else:
+                result = run_tool(name, argument)
         except ToolError as exc:
             result = f"Tool error: {exc}"
         conversation = conversation + [

@@ -8,6 +8,10 @@ from app.tools.unit_convert import unit_convert
 from app.tools.word_count import word_count
 
 
+# Tools that change something. They only run after the user types yes.
+WRITE_TOOLS = frozenset()
+
+
 class ToolError(Exception):
     """Raised when a requested tool does not exist."""
 
