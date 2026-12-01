@@ -91,6 +91,9 @@ Current tools:
   `TOOL: percent_change 80 to 100`. Replies with the percentage increase or
   decrease, and refuses a start value of zero.
 
+- `list_notes` - no argument, for example `TOOL: list_notes`. Read-only: shows
+  the names and sizes of the `.md` and `.txt` files in `notes/` (up to 50), so
+  you can see what `save_note` created. It never opens a note.
 - `save_note` - argument is `<name>.md: <text>` (or `.txt`), for example
   `TOOL: save_note ideas.md: finish phase 4`. The first tool that changes
   something. Before it runs, the chat shows what it wants to do and you must
