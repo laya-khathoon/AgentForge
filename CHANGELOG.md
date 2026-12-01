@@ -2,6 +2,12 @@
 
 Milestones of the build, newest first. The roadmap lives in ROADMAP.md.
 
+## 2026-12-01 - List notes tool
+
+A ninth tool, `list_notes`: read-only, shows the notes saved in `notes/` with
+their sizes, so you can see what `save_note` created. It skips other files and
+folders, caps the list at 50 and needs no approval. Covered by offline tests.
+
 ## 2026-12-01 - Approved actions (Phase 4)
 
 The first tool that changes something: `save_note` creates a new note file
