@@ -34,6 +34,11 @@ class RegistryTests(unittest.TestCase):
         with self.assertRaises(ToolError):
             run_tool("delete_everything")
 
+    def test_list_notes_is_registered_and_not_a_write_tool(self):
+        from app.tools.registry import WRITE_TOOLS
+        self.assertIn("list_notes", TOOLS)
+        self.assertNotIn("list_notes", WRITE_TOOLS)
+
 
 if __name__ == "__main__":
     unittest.main()
