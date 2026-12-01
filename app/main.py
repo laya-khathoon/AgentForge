@@ -6,6 +6,7 @@ import socket
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
+from app.agent.approval import ask_approval
 from app.agent.tool_chat import TOOL_PROMPT, answer_with_tools
 from app.tools.registry import TOOLS
 
@@ -16,8 +17,9 @@ SYSTEM_MESSAGE = {
     "role": "system",
     "content": (
         "You are AgentForge, a helpful local chat assistant. Be clear and honest. "
-        "You cannot run commands, browse the web, or write files. Do not claim you did. "
+        "You cannot run commands or browse the web. Do not claim you did. "
         "You can only read project files through your read_project_file tool. "
+        "You can only save notes through your save_note tool, and only after the user types yes. "
          + TOOL_PROMPT
     ),
 }
@@ -52,12 +54,16 @@ def chat(messages, model=DEFAULT_MODEL):
     return content.strip()
 
 
-def run_chat(model, input_fn=input, output_fn=print, chat_fn=chat):
+def run_chat(model, input_fn=input, output_fn=print, chat_fn=chat, approve_fn=None):
     """Interactive session; history lives in memory only and is size-limited."""
     output_fn("AgentForge local chat")
     output_fn(f"Model: {model}. Commands: /tools, /reset, /exit")
     output_fn("Tools: " + ", ".join(sorted(TOOLS)) +
-              ". The file tool is read-only and stays inside the project folder.")
+              ". The file tool is read-only and stays inside the project folder. "
+              "save_note only writes inside notes/ after you type yes.")
+    if approve_fn is None:
+        def approve_fn(name, argument):
+            return ask_approval(name, argument, input_fn=input_fn, output_fn=output_fn)
     history = [SYSTEM_MESSAGE.copy()]
     while True:
         try:
@@ -79,7 +85,7 @@ def run_chat(model, input_fn=input, output_fn=print, chat_fn=chat):
             continue
         pending = history + [{"role": "user", "content": text}]
         try:
-            reply = answer_with_tools(chat_fn, pending, model)
+            reply = answer_with_tools(chat_fn, pending, model, approve=approve_fn)
         except ChatError as exc:
             output_fn(f"Error: {exc}")
             continue
