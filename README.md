@@ -2,9 +2,9 @@
 
 A local-first AI assistant built in Python. **Status: tool-using chat milestone.**
 It sends messages to a model running in Ollama on your computer, keeps a short
-conversation in memory, and can use eight tools: time, calculator, read-only
-file reader, word count, unit conversion, date difference, percent change, and
-`save_note`. Only `save_note` writes (a new file in `notes/`), and only after you
+conversation in memory, and can use nine tools: time, calculator, read-only
+file reader, word count, unit conversion, date difference, percent change,
+`list_notes`, and `save_note`. Only `save_note` writes (a new file in `notes/`), and only after you
 type yes. It is not an autonomous agent yet: it cannot browse or run commands.
 
 ## What you need
