@@ -10,3 +10,13 @@ from app.tools import note_writer
 
 MAX_LISTED = 50
 _SUFFIXES = (".md", ".txt")
+
+
+def _note_files(folder):
+    """Return the note files directly inside folder, sorted by name."""
+    if not folder.is_dir():
+        return []
+    return sorted(
+        item for item in folder.iterdir()
+        if item.is_file() and item.suffix in _SUFFIXES
+    )
