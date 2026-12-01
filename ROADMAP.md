@@ -26,7 +26,7 @@ answer with the results it has. Phase 3 is done.
 
 A tool that can change something: `save_note` writes a new note file in
 `notes/`. Every write needs a typed yes from the user first (`WRITE_TOOLS`,
-`app/agent/approval.py`). Next: Phase 5, planning.
+`app/agent/approval.py`). `list_notes` lets the user see what was saved. Next: Phase 5, planning.
 
 ## Phase 5 - Planning
 
