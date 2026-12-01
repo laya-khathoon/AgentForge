@@ -2,9 +2,10 @@
 
 A local-first AI assistant built in Python. **Status: tool-using chat milestone.**
 It sends messages to a model running in Ollama on your computer, keeps a short
-conversation in memory, and can use three safe tools: the current time, a
-calculator, and a read-only project file reader. It is not an autonomous agent
-yet: it cannot browse, run commands, or write files.
+conversation in memory, and can use eight tools: time, calculator, read-only
+file reader, word count, unit conversion, date difference, percent change, and
+`save_note`. Only `save_note` writes (a new file in `notes/`), and only after you
+type yes. It is not an autonomous agent yet: it cannot browse or run commands.
 
 ## What you need
 
@@ -90,6 +91,13 @@ Current tools:
   `TOOL: percent_change 80 to 100`. Replies with the percentage increase or
   decrease, and refuses a start value of zero.
 
+- `save_note` - argument is `<name>.md: <text>` (or `.txt`), for example
+  `TOOL: save_note ideas.md: finish phase 4`. The first tool that changes
+  something. Before it runs, the chat shows what it wants to do and you must
+  type `yes`; anything else cancels. It only creates a new file inside the
+  `notes/` folder, never overwrites, refuses folders and odd names, and keeps
+  notes under 2000 characters. `notes/` is in `.gitignore`.
+
 Try them: ask "what time is it?", "what is 128 times 46?", or
 "summarize the README file", "how many words are in this sentence?", or "convert 5 km to miles".
 
@@ -115,7 +123,8 @@ its own settings and logs, so do not treat this as a guarantee about all
 software on your computer. Replies are displayed as text, never executed.
 
 There is no persistent memory, agent loop, web interface, or deployment yet.
-The file tool reads only inside this project folder and can never write.
+The file tool reads only inside this project folder and can never write. The
+only tool that writes is `save_note`, and only after you type yes.
 
 ## Run the tests
 
@@ -128,7 +137,8 @@ python -m unittest discover -s tests -t . -v
 The tests use mock responses and do not need Ollama or a model download. They
 cover the HTTP request format, reply parsing, server failures, conversation
 history, reset/exit behavior, the model option, the tool parser, the
-calculator, the read-only file tool, and the tool-using answer loop. Passing
+calculator, the read-only file tool, the approval prompt, the note tool, and the
+tool-using answer loop. Passing
 these tests does not prove a real model is installed or working on your laptop.
 
 ## Project structure
@@ -136,7 +146,8 @@ these tests does not prove a real model is installed or working on your laptop.
 ```text
 app/main.py        terminal loop and local Ollama client
 app/agent/         parser and tool-using answer loop
-app/tools/         clock.py, calculator.py, file_reader.py and registry.py
+app/agent/approval.py  typed-yes prompt for tools that write
+app/tools/         the tools (clock, calculator, file_reader, note_writer ...) and registry.py
 tests/             offline unit tests
 .env.example       reserved template; not loaded by this version
 requirements.txt   empty: this milestone uses only Python's standard library
@@ -144,9 +155,9 @@ requirements.txt   empty: this milestone uses only Python's standard library
 
 ## Next milestone
 
-Let one answer chain a small number of tool calls (with a hard cap), then add a
-fourth tool the user must approve before it runs. Build the full action loop
-after that. See ROADMAP.md for the full seven-phase plan.
+Phase 5: let the agent break a bigger request into steps, show the plan, and
+walk it with the tools (writes still need a typed yes). See ROADMAP.md for the
+full seven-phase plan.
 
 ## References
 
