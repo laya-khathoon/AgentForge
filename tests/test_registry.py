@@ -1,7 +1,7 @@
 """Offline tests for the tool registry."""
 import unittest
 
-from app.tools.registry import TOOLS, ToolError, run_tool
+from app.tools.registry import TOOLS, WRITE_TOOLS, ToolError, run_tool
 
 
 class RegistryTests(unittest.TestCase):
@@ -24,6 +24,11 @@ class RegistryTests(unittest.TestCase):
     def test_percent_change_is_registered_and_runs(self):
         self.assertIn("percent_change", TOOLS)
         self.assertIn("10% increase", run_tool("percent_change", "10 to 11"))
+
+    def test_save_note_is_registered_as_a_write_tool(self):
+        self.assertIn("save_note", TOOLS)
+        self.assertEqual(WRITE_TOOLS, frozenset({"save_note"}))
+        self.assertTrue(WRITE_TOOLS <= set(TOOLS))
 
     def test_unknown_tool_is_refused(self):
         with self.assertRaises(ToolError):
