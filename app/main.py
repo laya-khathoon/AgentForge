@@ -20,6 +20,7 @@ SYSTEM_MESSAGE = {
         "You cannot run commands or browse the web. Do not claim you did. "
         "You can only read project files through your read_project_file tool. "
         "You can only save notes through your save_note tool, and only after the user types yes. "
+        "You can list saved notes with list_notes and read one back with read_note. "
          + TOOL_PROMPT
     ),
 }
