@@ -2,6 +2,14 @@
 
 Milestones of the build, newest first. The roadmap lives in ROADMAP.md.
 
+## 2026-12-02 - Read note tool
+
+A tenth tool, `read_note`: read-only, shows the text of one saved note from
+`notes/`, so a note can be written, listed and read back without leaving the
+chat. It refuses paths, folders and odd names, says when a note is missing or
+empty, and caps long notes at 4000 characters. Covered by offline tests for
+results, refusals, the registry and the chat loop.
+
 ## 2026-12-01 - List notes tool
 
 A ninth tool, `list_notes`: read-only, shows the notes saved in `notes/` with
