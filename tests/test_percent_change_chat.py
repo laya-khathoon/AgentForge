@@ -10,7 +10,9 @@ from app.tools.registry import run_tool
 class PercentChangeChatTests(unittest.TestCase):
     def test_prompt_mentions_the_tool(self):
         self.assertIn("percent_change", TOOL_PROMPT)
-        self.assertIn("nine tools", TOOL_PROMPT)
+        words = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five",
+                 6: "six", 7: "seven", 8: "eight", 9: "nine", 10: "ten"}
+        self.assertIn(f"{words[len(TOOLS)]} tools", TOOL_PROMPT)
 
     def test_request_is_parsed_and_run(self):
         name, argument = parse_tool_request("TOOL: percent_change 80 to 100")

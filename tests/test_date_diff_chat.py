@@ -2,13 +2,16 @@
 import unittest
 from unittest.mock import Mock
 
-from app.agent.tool_chat import TOOL_PROMPT, answer_with_tools
+from app.agent.tool_chat import TOOL_PROMPT
+from app.tools.registry import TOOLS, answer_with_tools
 
 
 class DateDiffChatTests(unittest.TestCase):
     def test_prompt_mentions_the_tool(self):
         self.assertIn("date_diff", TOOL_PROMPT)
-        self.assertIn("nine tools", TOOL_PROMPT)
+        words = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five",
+                 6: "six", 7: "seven", 8: "eight", 9: "nine", 10: "ten"}
+        self.assertIn(f"{words[len(TOOLS)]} tools", TOOL_PROMPT)
 
     def test_chat_runs_the_tool_and_returns_the_final_reply(self):
         chat_fn = Mock(side_effect=["TOOL: date_diff 2026-01-01 to 2026-01-08", "One week later."])

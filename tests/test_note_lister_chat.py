@@ -5,14 +5,17 @@ from pathlib import Path
 from unittest.mock import Mock, patch
 
 from app.agent.parser import parse_tool_request
-from app.agent.tool_chat import TOOL_PROMPT, answer_with_tools
+from app.agent.tool_chat import TOOL_PROMPT
+from app.tools.registry import TOOLS, answer_with_tools
 from app.tools import note_writer
 
 
 class NoteListerChatTests(unittest.TestCase):
     def test_prompt_mentions_the_tool(self):
         self.assertIn("list_notes", TOOL_PROMPT)
-        self.assertIn("nine tools", TOOL_PROMPT)
+        words = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five",
+                 6: "six", 7: "seven", 8: "eight", 9: "nine", 10: "ten"}
+        self.assertIn(f"{words[len(TOOLS)]} tools", TOOL_PROMPT)
 
     def test_request_without_argument_is_parsed(self):
         name, argument = parse_tool_request("TOOL: list_notes")
