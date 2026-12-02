@@ -3,7 +3,8 @@ import unittest
 from unittest.mock import Mock
 
 from app.agent.tool_chat import TOOL_PROMPT
-from app.tools.registry import TOOLS, answer_with_tools
+from app.agent.tool_chat import answer_with_tools
+from app.tools.registry import TOOLS
 
 
 class DateDiffChatTests(unittest.TestCase):

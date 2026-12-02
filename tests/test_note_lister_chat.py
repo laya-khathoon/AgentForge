@@ -6,7 +6,8 @@ from unittest.mock import Mock, patch
 
 from app.agent.parser import parse_tool_request
 from app.agent.tool_chat import TOOL_PROMPT
-from app.tools.registry import TOOLS, answer_with_tools
+from app.agent.tool_chat import answer_with_tools
+from app.tools.registry import TOOLS
 from app.tools import note_writer
 
 

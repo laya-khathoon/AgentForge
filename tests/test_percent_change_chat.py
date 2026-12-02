@@ -4,7 +4,7 @@ from unittest.mock import Mock
 
 from app.agent.parser import parse_tool_request
 from app.agent.tool_chat import TOOL_PROMPT, answer_with_tools
-from app.tools.registry import run_tool
+from app.tools.registry import TOOLS, run_tool
 
 
 class PercentChangeChatTests(unittest.TestCase):
