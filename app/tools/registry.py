@@ -4,6 +4,7 @@ from app.tools.clock import get_current_time
 from app.tools.date_diff import date_diff
 from app.tools.percent_change import percent_change
 from app.tools.note_lister import list_notes
+from app.tools.note_reader import read_note
 from app.tools.note_writer import save_note
 from app.tools.file_reader import FileReadError, read_project_file
 from app.tools.unit_convert import unit_convert
@@ -31,6 +32,7 @@ TOOLS = {
     "date_diff": date_diff,
     "percent_change": percent_change,
     "list_notes": list_notes,
+    "read_note": read_note,
     "save_note": save_note,
 }
 
