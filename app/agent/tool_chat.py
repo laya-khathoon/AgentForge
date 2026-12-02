@@ -5,7 +5,7 @@ from app.tools.registry import WRITE_TOOLS, ToolError, run_tool
 MAX_TOOL_CALLS = 3
 
 TOOL_PROMPT = (
-    "You have nine tools. "
+    "You have ten tools. "
     "get_current_time: no argument, tells the current local date and time. "
     "calculate: argument is one arithmetic expression, e.g. TOOL: calculate 2 + 3 * 4. "
     "read_project_file: argument is a path inside this project, e.g. TOOL: read_project_file README.md . "
@@ -14,6 +14,7 @@ TOOL_PROMPT = (
     "date_diff: argument is two dates as YYYY-MM-DD, e.g. TOOL: date_diff 2026-11-27 to 2026-12-25. "
     "percent_change: argument is an old and a new number, e.g. TOOL: percent_change 80 to 100. "
     "list_notes: no argument, lists the notes saved so far, e.g. TOOL: list_notes . "
+    "read_note: argument is a note name, reads back one saved note, e.g. TOOL: read_note ideas.md . "
     "save_note: argument is a note name ending in .md or .txt, a colon and the text, "
     "e.g. TOOL: save_note ideas.md: finish phase 4 . It saves a new note and never overwrites; "
     "the user must type yes before it runs. "
