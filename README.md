@@ -94,6 +94,9 @@ Current tools:
 - `list_notes` - no argument, for example `TOOL: list_notes`. Read-only: shows
   the names and sizes of the `.md` and `.txt` files in `notes/` (up to 50), so
   you can see what `save_note` created. It never opens a note.
+- `read_note` - argument is a note name, for example `TOOL: read_note ideas.md`.
+  Read-only: shows the text of one `.md` or `.txt` note from `notes/` (up to
+  4000 characters), and refuses paths, folders and notes that do not exist.
 - `save_note` - argument is `<name>.md: <text>` (or `.txt`), for example
   `TOOL: save_note ideas.md: finish phase 4`. The first tool that changes
   something. Before it runs, the chat shows what it wants to do and you must
