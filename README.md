@@ -91,6 +91,10 @@ Current tools:
   `TOOL: percent_change 80 to 100`. Replies with the percentage increase or
   decrease, and refuses a start value of zero.
 
+- `stats` - argument is a list of numbers separated by commas or spaces, for
+  example `TOOL: stats 4, 8, 15, 16`. Replies with the count, sum, mean, median,
+  minimum and maximum. It refuses empty input, words, `inf`/`nan`, more than 100
+  numbers and text over 500 characters.
 - `list_notes` - no argument, for example `TOOL: list_notes`. Read-only: shows
   the names and sizes of the `.md` and `.txt` files in `notes/` (up to 50), so
   you can see what `save_note` created. It never opens a note.
