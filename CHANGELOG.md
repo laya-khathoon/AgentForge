@@ -2,6 +2,14 @@
 
 Milestones of the build, newest first. The roadmap lives in ROADMAP.md.
 
+## 2026-12-04 - Stats tool
+
+An eleventh tool, `stats`: gives the count, sum, mean, median, minimum and
+maximum of a list of numbers separated by commas or spaces. Only float parsing
+is used, nothing is evaluated. It refuses empty input, words, infinity and NaN,
+more than 100 numbers and text over 500 characters. Covered by offline tests
+for results, refusals, the registry and the chat loop.
+
 ## 2026-12-02 - Read note tool
 
 A tenth tool, `read_note`: read-only, shows the text of one saved note from
