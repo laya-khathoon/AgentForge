@@ -27,7 +27,7 @@ class StatsTests(unittest.TestCase):
         self.assertIn("mean 0", stats("-2.5, 0, 2.5"))
 
     def test_mean_is_rounded_to_four_places(self):
-        self.assertIn("mean 3.3333", stats("1 2 10"))
+        self.assertIn("mean 3.3333", stats("1 2 7"))
 
 
 if __name__ == "__main__":
