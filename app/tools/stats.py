@@ -31,3 +31,29 @@ def _median(values):
     if len(ordered) % 2:
         return ordered[middle]
     return (ordered[middle - 1] + ordered[middle]) / 2
+
+
+def _show(value):
+    """Show whole numbers without a trailing .0 and round others to 4 places."""
+    if value == int(value):
+        return str(int(value))
+    return f"{round(value, 4):g}"
+
+
+def stats(argument=None):
+    """Return count, sum, mean, median, min and max for a list of numbers."""
+    if argument is not None and not isinstance(argument, str):
+        return "Cannot compute: give text like '4, 8, 15, 16'"
+    if not argument or not argument.strip():
+        return "No numbers given. Try something like: 4, 8, 15, 16"
+    if len(argument) > _MAX_CHARS:
+        return f"Input too long (limit {_MAX_CHARS} characters)"
+    try:
+        values = _parse_numbers(argument)
+    except ValueError:
+        return "All values must be ordinary numbers, for example: 4, 8, 15, 16"
+    if len(values) > _MAX_NUMBERS:
+        return f"Too many numbers (limit {_MAX_NUMBERS})"
+    return (f"count {len(values)}, sum {_show(sum(values))}, "
+            f"mean {_show(_mean(values))}, median {_show(_median(values))}, "
+            f"min {_show(min(values))}, max {_show(max(values))}")
