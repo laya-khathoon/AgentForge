@@ -17,3 +17,17 @@ def _parse_numbers(text):
             raise ValueError("not a finite number")
         values.append(value)
     return values
+
+
+def _mean(values):
+    """Average of a non-empty list."""
+    return sum(values) / len(values)
+
+
+def _median(values):
+    """Middle value of a non-empty list (average of the two middle ones if even)."""
+    ordered = sorted(values)
+    middle = len(ordered) // 2
+    if len(ordered) % 2:
+        return ordered[middle]
+    return (ordered[middle - 1] + ordered[middle]) / 2
