@@ -2,9 +2,9 @@
 
 A local-first AI assistant built in Python. **Status: tool-using chat milestone.**
 It sends messages to a model running in Ollama on your computer, keeps a short
-conversation in memory, and can use eleven tools: time, calculator, read-only
+conversation in memory, and can use twelve tools: time, calculator, read-only
 file reader, word count, unit conversion, date difference, percent change,
-`stats`, `list_notes`, `read_note`, and `save_note`. Only `save_note` writes (a new file in `notes/`), and only after you
+`stats`, `base_convert`, `list_notes`, `read_note`, and `save_note`. Only `save_note` writes (a new file in `notes/`), and only after you
 type yes. It is not an autonomous agent yet: it cannot browse or run commands.
 
 ## What you need
@@ -95,6 +95,11 @@ Current tools:
   example `TOOL: stats 4, 8, 15, 16`. Replies with the count, sum, mean, median,
   minimum and maximum. It refuses empty input, words, `inf`/`nan`, more than 100
   numbers and text over 500 characters.
+- `base_convert` - argument is `<number> to <base>`, for example
+  `TOOL: base_convert 255 to hex`. The number may start with `0b`, `0o` or `0x`;
+  the base is binary, octal, decimal or hex. Replies with the converted whole
+  number. It refuses words, decimals, more than 40 digits and text over 100
+  characters, and nothing is evaluated.
 - `list_notes` - no argument, for example `TOOL: list_notes`. Read-only: shows
   the names and sizes of the `.md` and `.txt` files in `notes/` (up to 50), so
   you can see what `save_note` created. It never opens a note.
