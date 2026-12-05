@@ -15,3 +15,17 @@ _BASES = {
     "hexadecimal": 16, "hex": 16,
 }
 _PREFIXES = {"0b": 2, "0o": 8, "0x": 16}
+
+
+def _read_number(text):
+    """Return (value, base) for text like 255, 0xff, 0b101 or 0o17."""
+    text = text.strip().lower()
+    sign = 1
+    if text.startswith("-"):
+        sign, text = -1, text[1:]
+    base = 10
+    if text[:2] in _PREFIXES:
+        base, text = _PREFIXES[text[:2]], text[2:]
+    if not text or len(text) > _MAX_DIGITS:
+        raise ValueError("bad length")
+    return sign * int(text, base), base
