@@ -40,3 +40,24 @@ def _write_number(value, base):
     if base == 16:
         return format(value, "#x")
     return str(value)
+
+
+def base_convert(argument=None):
+    """Convert a whole number to another base, like `255 to hex`."""
+    if argument is not None and not isinstance(argument, str):
+        return "Cannot convert: give text like '255 to hex'"
+    if not argument or not argument.strip():
+        return "Nothing to convert. Try something like: 255 to hex"
+    if len(argument) > _MAX_CHARS:
+        return f"Input too long (limit {_MAX_CHARS} characters)"
+    parts = argument.lower().split(" to ")
+    if len(parts) != 2:
+        return "Please use the form: 255 to hex"
+    target = _BASES.get(parts[1].strip())
+    if target is None:
+        return "Unknown base. Use binary, octal, decimal or hex"
+    try:
+        value, _ = _read_number(parts[0])
+    except ValueError:
+        return "The number must be a whole number, like 255, 0xff or 0b1010"
+    return f"{parts[0].strip()} is {_write_number(value, target)} in base {target}"
