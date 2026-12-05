@@ -1,4 +1,5 @@
 """Registry of tools the agent may use. Only names listed here can ever run."""
+from app.tools.base_convert import base_convert
 from app.tools.calculator import calculate
 from app.tools.clock import get_current_time
 from app.tools.date_diff import date_diff
@@ -33,6 +34,7 @@ TOOLS = {
     "date_diff": date_diff,
     "percent_change": percent_change,
     "stats": stats,
+    "base_convert": base_convert,
     "list_notes": list_notes,
     "read_note": read_note,
     "save_note": save_note,
