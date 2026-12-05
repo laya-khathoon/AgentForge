@@ -11,9 +11,15 @@ from app.agent.planner import run_plan
 from app.agent.tool_chat import TOOL_PROMPT, answer_with_tools
 from app.tools.registry import TOOLS
 
-CHAT_URL = "http://127.0.0.1:11434/api/chat"
+DEFAULT_CHAT_URL = "http://127.0.0.1:11434/api/chat"
 DEFAULT_MODEL = "llama3.2:3b"
 MAX_TURNS = 10
+
+
+def chat_url():
+    """The Ollama chat endpoint, overridable for containers via OLLAMA_BASE_URL."""
+    base = os.environ.get("OLLAMA_BASE_URL", "http://127.0.0.1:11434").rstrip("/")
+    return base + "/api/chat"
 SYSTEM_MESSAGE = {
     "role": "system",
     "content": (
@@ -34,7 +40,7 @@ class ChatError(Exception):
 def chat(messages, model=DEFAULT_MODEL):
     """Get one non-streaming answer from local Ollama; never run model output."""
     payload = json.dumps({"model": model, "messages": messages, "stream": False})
-    request = Request(CHAT_URL, data=payload.encode("utf-8"),
+    request = Request(chat_url(), data=payload.encode("utf-8"),
                       headers={"Content-Type": "application/json"}, method="POST")
     try:
         with urlopen(request, timeout=120) as response:

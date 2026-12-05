@@ -18,6 +18,30 @@ type yes. It is not an autonomous agent yet: it cannot browse or run commands.
 No Python packages, API key, paid API, or account are needed for this local
 chat. Internet is needed to install Ollama and download the model initially.
 
+## Run it with Docker
+
+Ollama stays on your computer; the container only runs the web UI and agent
+core and reaches Ollama through `OLLAMA_BASE_URL`.
+
+```text
+docker build -t agentforge .
+docker run --rm -p 8000:8000 agentforge
+```
+
+Then open http://127.0.0.1:8000. On Linux, add
+`--add-host=host.docker.internal:host-gateway` to the run command.
+
+## A one-command demo
+
+With Ollama running, from the project folder:
+
+```text
+python scripts/demo.py
+```
+
+The demo asks the time, does a calculation with a tool, and shows the
+typed-yes approval gate by offering to save a note.
+
 ## First run
 
 1. Install Ollama using its [official instructions](https://docs.ollama.com/quickstart).
@@ -178,17 +202,19 @@ app/agent/         parser and tool-using answer loop
 app/agent/approval.py  typed-yes prompt for tools that write
 app/agent/planner.py   breaks a request into numbered steps and walks them
 app/web.py         local web UI over the same agent core (Phase 6)
+scripts/demo.py    one-command scripted demo (needs Ollama running)
+Dockerfile         image for the web UI; Ollama stays on the host
 app/tools/         the tools (clock, calculator, file_reader, note_writer ...) and registry.py
 tests/             offline unit tests
 .env.example       reserved template; not loaded by this version
 requirements.txt   FastAPI and uvicorn for the web UI; the terminal chat needs no packages
 ```
 
-## Next milestone
+## Status
 
-Phase 7: packaging - a Docker image and a short demo script, so the whole
-agent runs with one command on a fresh machine. See ROADMAP.md for the full
-seven-phase plan.
+All seven roadmap phases are done: local chat, conversation memory, tools,
+approved writes, planning, a web UI and packaging. The agent runs fully
+locally and every write still needs a typed yes. See ROADMAP.md.
 
 ## References
 

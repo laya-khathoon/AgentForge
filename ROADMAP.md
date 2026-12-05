@@ -38,7 +38,7 @@ Still local, still approval-gated for anything that writes.
 A small web UI (FastAPI + a simple page) on top of the same agent core, so the
 chat is not tied to the terminal.
 
-## Phase 7 - Packaging
+## Phase 7 - Packaging (done)
 
 Docker image and a short demo script, so the whole agent runs with one command
 on a fresh machine.

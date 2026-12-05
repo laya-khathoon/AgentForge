@@ -2,6 +2,15 @@
 
 Milestones of the build, newest first. The roadmap lives in ROADMAP.md.
 
+## 2026-12-05 - Packaging (Phase 7)
+
+A Dockerfile for the web UI and agent core (Ollama stays on the host and is
+reached through the new `OLLAMA_BASE_URL` setting), a .dockerignore, and
+`python scripts/demo.py`: a one-command scripted demo that asks the time,
+calculates with a tool and shows the typed-yes approval gate. Covered by
+offline tests for the URL override and the demo's moving parts. The Docker
+image itself is not built by the offline tests.
+
 ## 2026-12-05 - Web UI (Phase 6)
 
 A small local web page (`python -m app.web`, then http://127.0.0.1:8000) on top
