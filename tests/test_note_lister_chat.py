@@ -15,7 +15,7 @@ class NoteListerChatTests(unittest.TestCase):
     def test_prompt_mentions_the_tool(self):
         self.assertIn("list_notes", TOOL_PROMPT)
         words = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five",
-                 6: "six", 7: "seven", 8: "eight", 9: "nine", 10: "ten", 11: "eleven"}
+                 6: "six", 7: "seven", 8: "eight", 9: "nine", 10: "ten", 11: "eleven", 12: "twelve"}
         self.assertIn(f"{words[len(TOOLS)]} tools", TOOL_PROMPT)
 
     def test_request_without_argument_is_parsed(self):
