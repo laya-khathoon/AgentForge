@@ -28,7 +28,7 @@ A tool that can change something: `save_note` writes a new note file in
 `notes/`. Every write needs a typed yes from the user first (`WRITE_TOOLS`,
 `app/agent/approval.py`). `list_notes` shows what was saved and `read_note` reads one note back. Next: Phase 5, planning.
 
-## Phase 5 - Planning
+## Phase 5 - Planning (done)
 
 Break a bigger request into steps, show the plan, and walk it with the tools.
 Still local, still approval-gated for anything that writes.

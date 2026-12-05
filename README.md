@@ -46,7 +46,7 @@ chat. Internet is needed to install Ollama and download the model initially.
    On Windows, use `py -m app.main` if `python` is not available.
 
 5. Type a message after `You:`. The model reply appears after `AgentForge:`.
-   `/tools` lists the tools. `/reset` clears the conversation. `/exit` quits. Ctrl+C also quits.
+   `/tools` lists the tools. `/plan your request` breaks a bigger request into numbered steps, shows the plan, and walks it with the tools. `/reset` clears the conversation. `/exit` quits. Ctrl+C also quits.
 
 To use another model that you have downloaded:
 

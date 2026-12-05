@@ -7,6 +7,7 @@ from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
 from app.agent.approval import ask_approval
+from app.agent.planner import run_plan
 from app.agent.tool_chat import TOOL_PROMPT, answer_with_tools
 from app.tools.registry import TOOLS
 
@@ -58,7 +59,7 @@ def chat(messages, model=DEFAULT_MODEL):
 def run_chat(model, input_fn=input, output_fn=print, chat_fn=chat, approve_fn=None):
     """Interactive session; history lives in memory only and is size-limited."""
     output_fn("AgentForge local chat")
-    output_fn(f"Model: {model}. Commands: /tools, /reset, /exit")
+    output_fn(f"Model: {model}. Commands: /tools, /plan <request>, /reset, /exit")
     output_fn("Tools: " + ", ".join(sorted(TOOLS)) +
               ". The file tool is read-only and stays inside the project folder. "
               "save_note only writes inside notes/ after you type yes.")
@@ -83,6 +84,23 @@ def run_chat(model, input_fn=input, output_fn=print, chat_fn=chat, approve_fn=No
         if text.lower() == "/reset":
             history = [SYSTEM_MESSAGE.copy()]
             output_fn("Conversation cleared.")
+            continue
+        if text.lower().startswith("/plan"):
+            request = text[5:].strip()
+            if not request:
+                output_fn("Usage: /plan followed by your request, "
+                          "e.g. /plan summarise the README and save the key points")
+                continue
+            try:
+                reply = run_plan(chat_fn, request, model, approve=approve_fn,
+                                 progress_fn=output_fn)
+            except ChatError as exc:
+                output_fn(f"Error: {exc}")
+                continue
+            output_fn(f"AgentForge: {reply}")
+            history = history + [{"role": "user", "content": text},
+                                 {"role": "assistant", "content": reply}]
+            history = [history[0]] + history[1:][-2 * MAX_TURNS:]
             continue
         pending = history + [{"role": "user", "content": text}]
         try:

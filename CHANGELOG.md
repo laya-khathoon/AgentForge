@@ -2,6 +2,16 @@
 
 Milestones of the build, newest first. The roadmap lives in ROADMAP.md.
 
+## 2026-12-05 - Planning (Phase 5)
+
+The `/plan` command breaks a bigger request into up to five numbered steps,
+shows the plan, and walks each step with the same tool-using answer loop as a
+normal message. The plan is text a person reads, never code to run, and a
+write inside any step still needs the typed yes. When the model cannot produce
+a numbered plan, the request falls back to one normal answer. Covered by
+offline tests for plan parsing, step walking, the approval gate inside a plan
+and the terminal command.
+
 ## 2026-12-05 - Base convert tool
 
 A twelfth tool, `base_convert`: converts a whole number between binary, octal,
