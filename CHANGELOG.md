@@ -2,6 +2,15 @@
 
 Milestones of the build, newest first. The roadmap lives in ROADMAP.md.
 
+## 2026-12-05 - Base convert tool
+
+A twelfth tool, `base_convert`: converts a whole number between binary, octal,
+decimal and hex, for example `255 to hex` gives `0xff`. Numbers may start with
+`0b`, `0o` or `0x`. Only `int()` with an explicit base is used, nothing is
+evaluated. It refuses empty input, words, decimals, more than 40 digits and
+text over 100 characters. Covered by offline tests for results, refusals, the
+registry and the chat loop.
+
 ## 2026-12-04 - Stats tool
 
 An eleventh tool, `stats`: gives the count, sum, mean, median, minimum and
