@@ -57,6 +57,20 @@ python -m app.main --model your-installed-model
 The shell environment variable `OLLAMA_MODEL` can also set the model name.
 This version does not load `.env` files. No credentials belong in the code.
 
+## The web UI
+
+The same chat also runs as a small local web page:
+
+```text
+pip install -r requirements.txt
+python -m app.web
+```
+
+Then open http://127.0.0.1:8000. The page talks to the same agent core and the
+same tools, and a write still needs a typed yes as the next message. `/tools`,
+`/plan` and `/reset` work in the web chat too. The server binds to 127.0.0.1
+only; nothing leaves the machine.
+
 ## Tools
 
 A tool is a plain Python function listed in `app/tools/registry.py`. Only listed
@@ -162,17 +176,19 @@ these tests does not prove a real model is installed or working on your laptop.
 app/main.py        terminal loop and local Ollama client
 app/agent/         parser and tool-using answer loop
 app/agent/approval.py  typed-yes prompt for tools that write
+app/agent/planner.py   breaks a request into numbered steps and walks them
+app/web.py         local web UI over the same agent core (Phase 6)
 app/tools/         the tools (clock, calculator, file_reader, note_writer ...) and registry.py
 tests/             offline unit tests
 .env.example       reserved template; not loaded by this version
-requirements.txt   empty: this milestone uses only Python's standard library
+requirements.txt   FastAPI and uvicorn for the web UI; the terminal chat needs no packages
 ```
 
 ## Next milestone
 
-Phase 5: let the agent break a bigger request into steps, show the plan, and
-walk it with the tools (writes still need a typed yes). See ROADMAP.md for the
-full seven-phase plan.
+Phase 7: packaging - a Docker image and a short demo script, so the whole
+agent runs with one command on a fresh machine. See ROADMAP.md for the full
+seven-phase plan.
 
 ## References
 

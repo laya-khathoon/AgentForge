@@ -2,6 +2,16 @@
 
 Milestones of the build, newest first. The roadmap lives in ROADMAP.md.
 
+## 2026-12-05 - Web UI (Phase 6)
+
+A small local web page (`python -m app.web`, then http://127.0.0.1:8000) on top
+of the same agent core: the terminal commands (`/tools`, `/plan`, `/reset`)
+work, history is kept per session, and a write tool still needs a typed yes as
+the next message before it runs. The server binds to 127.0.0.1 only and adds
+no API docs endpoints. New dependencies: FastAPI and uvicorn, in
+requirements.txt. Covered by offline tests through a test client: page,
+replies, history, commands, message limits and the approval flow.
+
 ## 2026-12-05 - Planning (Phase 5)
 
 The `/plan` command breaks a bigger request into up to five numbered steps,
