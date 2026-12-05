@@ -29,3 +29,14 @@ def _read_number(text):
     if not text or len(text) > _MAX_DIGITS:
         raise ValueError("bad length")
     return sign * int(text, base), base
+
+
+def _write_number(value, base):
+    """Write a whole number in base 2, 8, 10 or 16 with its usual prefix."""
+    if base == 2:
+        return format(value, "#b")
+    if base == 8:
+        return format(value, "#o")
+    if base == 16:
+        return format(value, "#x")
+    return str(value)
