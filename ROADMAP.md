@@ -33,7 +33,7 @@ A tool that can change something: `save_note` writes a new note file in
 Break a bigger request into steps, show the plan, and walk it with the tools.
 Still local, still approval-gated for anything that writes.
 
-## Phase 6 - Interface
+## Phase 6 - Interface (done)
 
 A small web UI (FastAPI + a simple page) on top of the same agent core, so the
 chat is not tied to the terminal.
