@@ -24,8 +24,7 @@ class BaseConvertTests(unittest.TestCase):
         self.assertEqual(base_convert("0 to bin"), "0 is 0b0 in base 2")
 
     def test_capital_letters_are_fine(self):
-        self.assertEqual(base_convert("0XFF TO DECIMAL"), "0xff is 255 in base 10"
-                         .replace("0xff", "0XFF"))
+        self.assertEqual(base_convert("0XFF TO DECIMAL"), "0xff is 255 in base 10")
 
 
 if __name__ == "__main__":
