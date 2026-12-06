@@ -8,16 +8,27 @@ The web chat uses the same tool loop as the terminal. A write tool still
 needs approval: the reply asks, and only typing yes as the next message runs
 it. Everything stays on the local machine; bind to 127.0.0.1 only.
 """
-from fastapi import FastAPI
+import os
+import time
+from collections import deque
+
+from fastapi import FastAPI, Request
 from fastapi.responses import HTMLResponse, JSONResponse
 from pydantic import BaseModel, Field
 
 from app.agent.planner import run_plan
 from app.agent.tool_chat import answer_with_tools
-from app.main import DEFAULT_MODEL, MAX_TURNS, SYSTEM_MESSAGE, ChatError, chat
+from app.main import (MAX_TURNS, ChatError, backend_name, chat, default_model,
+                      system_message)
 from app.tools.registry import TOOLS, run_tool
 
 MAX_MESSAGE_CHARS = 4000
+
+# Public-demo guard: when AGENTFORGE_PUBLIC=1, each visitor (by IP) can send
+# at most RATE_LIMIT messages per RATE_WINDOW_SECONDS, so one visitor cannot
+# burn the hosted model's free daily quota. In-memory; resets on restart.
+RATE_LIMIT = 20
+RATE_WINDOW_SECONDS = 3600
 
 PAGE = """<!doctype html>
 <html lang="en">
@@ -43,7 +54,7 @@ PAGE = """<!doctype html>
 </style>
 </head>
 <body>
-<header>AgentForge<small>local chat over Ollama - nothing leaves this machine</small></header>
+<header>AgentForge<small>__SUBTITLE__</small></header>
 <div id="log"></div>
 <form id="f"><input id="t" autocomplete="off" placeholder="Type a message. Commands: /tools /plan /reset"><button>Send</button></form>
 <script>
@@ -88,13 +99,43 @@ class PendingApproval(Exception):
         self.argument = argument
 
 
+LOCAL_SUBTITLE = "local chat over Ollama - nothing leaves this machine"
+HOSTED_SUBTITLE = ("hosted demo - messages go to the configured model API; "
+                   "notes are temporary and reset when the server restarts")
+
+
+def page_html():
+    subtitle = HOSTED_SUBTITLE if backend_name() == "openai" else LOCAL_SUBTITLE
+    return PAGE.replace("__SUBTITLE__", subtitle)
+
+
 def _new_history():
-    return [SYSTEM_MESSAGE.copy()]
+    return [system_message().copy()]
 
 
-def create_app(chat_fn=chat, model=DEFAULT_MODEL):
+def create_app(chat_fn=None, model=None):
     """Build the web app around one chat session. chat_fn is the model call."""
+    if chat_fn is None:
+        chat_fn = chat
+    if model is None:
+        model = default_model()
     app = FastAPI(title="AgentForge", docs_url=None, redoc_url=None, openapi_url=None)
+    visitors = {}
+
+    def _rate_limited(request):
+        if os.environ.get("AGENTFORGE_PUBLIC") != "1":
+            return False
+        forwarded = request.headers.get("x-forwarded-for", "")
+        ip = (forwarded.split(",")[0].strip()
+              or (request.client.host if request.client else "unknown"))
+        now = time.time()
+        hits = visitors.setdefault(ip, deque())
+        while hits and now - hits[0] > RATE_WINDOW_SECONDS:
+            hits.popleft()
+        if len(hits) >= RATE_LIMIT:
+            return True
+        hits.append(now)
+        return False
     session = {"history": _new_history(), "pending": None}
 
     def _trim():
@@ -128,7 +169,7 @@ def create_app(chat_fn=chat, model=DEFAULT_MODEL):
             return "Canceled. Nothing was changed."
         result = run_tool(name, argument)
         conversation = [
-            SYSTEM_MESSAGE.copy(),
+            system_message().copy(),
             {"role": "user", "content": original},
             {"role": "assistant", "content":
              f"TOOL: {name}" + (f" {argument}" if argument else "")},
@@ -144,10 +185,14 @@ def create_app(chat_fn=chat, model=DEFAULT_MODEL):
 
     @app.get("/", response_class=HTMLResponse)
     def index():
-        return PAGE
+        return page_html()
 
     @app.post("/api/chat")
-    def api_chat(body: ChatIn):
+    def api_chat(body: ChatIn, request: Request):
+        if _rate_limited(request):
+            return JSONResponse(status_code=429, content={
+                "error": "Slow down: this demo allows "
+                         f"{RATE_LIMIT} messages per hour per visitor."})
         text = body.message.strip()
         try:
             if session["pending"] is not None:
@@ -181,4 +226,6 @@ app = create_app()
 
 if __name__ == "__main__":
     import uvicorn
-    uvicorn.run("app.web:app", host="127.0.0.1", port=8000)
+    host = os.environ.get("AGENTFORGE_HOST", "127.0.0.1")
+    port = int(os.environ.get("PORT", "8000"))
+    uvicorn.run("app.web:app", host=host, port=port)

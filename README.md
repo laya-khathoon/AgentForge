@@ -95,6 +95,29 @@ same tools, and a write still needs a typed yes as the next message. `/tools`,
 `/plan` and `/reset` work in the web chat too. The server binds to 127.0.0.1
 only; nothing leaves the machine.
 
+## Run it as a hosted demo
+
+The same web UI can run on a small free host. Local Ollama cannot run on free
+hosts, so the hosted version talks to any OpenAI-compatible chat API instead.
+The free tier of Google Gemini works. Set these environment variables on the
+host:
+
+- `AGENTFORGE_BACKEND=openai`
+- `OPENAI_API_KEY` = your API key (kept in the host's private settings, never in the repo)
+- `OPENAI_BASE_URL` = optional; defaults to Gemini's OpenAI-compatible endpoint
+- `AGENTFORGE_MODEL` = optional; defaults to `gemini-3.5-flash-lite`
+- `AGENTFORGE_PUBLIC=1` = turns on a per-visitor limit of 20 messages per hour,
+  so one visitor cannot use up the free daily quota
+- `PORT` = the port the host assigns (the app reads it automatically)
+
+Start command: `uvicorn app.web:app --host 0.0.0.0 --port $PORT`.
+
+Honest differences from the local version: messages leave the machine and go
+to the configured model API, and saved notes live in the host's temporary
+disk, so they disappear when the server restarts. The tools are unchanged:
+the agent still cannot run commands or browse, the file reader stays
+read-only inside the project, and `save_note` still needs a typed yes.
+
 ## Tools
 
 A tool is a plain Python function listed in `app/tools/registry.py`. Only listed
