@@ -1,0 +1,38 @@
+"""Thirteenth AgentForge tool: check whether text is valid JSON.
+
+Argument format: a JSON text, for example `{"name": "Ada"}`. Only
+`json.loads` is used, nothing is evaluated.
+"""
+import json
+
+_MAX_CHARS = 2000
+
+
+def json_check(argument=None):
+    """Say whether the text is valid JSON and what kind of value it holds."""
+    if argument is not None and not isinstance(argument, str):
+        return "Cannot check: give JSON as text, for example {\"a\": 1}"
+    if not argument or not argument.strip():
+        return "No JSON given. Try something like: {\"a\": 1}"
+    if len(argument) > _MAX_CHARS:
+        return f"Input too long (limit {_MAX_CHARS} characters)"
+    try:
+        value = json.loads(argument)
+    except ValueError as exc:
+        return f"Invalid JSON: {exc}"
+    return f"Valid JSON: {_kind(value)}"
+
+
+def _kind(value):
+    """Name the JSON type of a parsed value."""
+    if value is None:
+        return "null"
+    if isinstance(value, bool):
+        return "boolean"
+    if isinstance(value, (int, float)):
+        return "number"
+    if isinstance(value, str):
+        return "string"
+    if isinstance(value, list):
+        return "array"
+    return "object"
