@@ -16,6 +16,13 @@ class JsonCheckObjectTests(unittest.TestCase):
         self.assertEqual(json_check('{"a": {"inner": 1}}'),
                          "Valid JSON: object with keys: a")
 
+    def test_long_key_lists_are_shortened(self):
+        text = "{" + ", ".join(f'"k{i}": {i}' for i in range(12)) + "}"
+        result = json_check(text)
+        self.assertIn("k9", result)
+        self.assertNotIn("k10", result)
+        self.assertTrue(result.endswith("and 2 more"))
+
 
 if __name__ == "__main__":
     unittest.main()
