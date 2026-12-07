@@ -2,6 +2,16 @@
 
 Milestones of the build, newest first. The roadmap lives in ROADMAP.md.
 
+## 2026-12-07 - JSON check tool
+
+A thirteenth tool, `json_check`: says whether a text is valid JSON and what it
+holds (an array's length, or the first ten keys of an object). Only
+`json.loads` is used, nothing is evaluated, and `NaN`/`Infinity` are refused
+because they are not valid JSON. It refuses empty input and text over 2000
+characters. The tool-count prompt tests now count up to thirteen. Covered by
+offline tests for results, refusals, arrays, objects, the registry and the chat
+loop.
+
 ## 2026-12-05 - Packaging (Phase 7)
 
 A Dockerfile for the web UI and agent core (Ollama stays on the host and is
