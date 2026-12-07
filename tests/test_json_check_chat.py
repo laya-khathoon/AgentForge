@@ -16,7 +16,7 @@ class JsonCheckChatTests(unittest.TestCase):
 
     def test_request_is_parsed_and_run(self):
         name, argument = parse_tool_request('TOOL: json_check {"a": 1}')
-        self.assertEqual(run_tool(name, argument), "Valid JSON: object")
+        self.assertEqual(run_tool(name, argument), "Valid JSON: object with keys: a")
 
     def test_chat_feeds_the_result_back(self):
         chat_fn = Mock(side_effect=["TOOL: json_check [1, 2]", "It is an array."])

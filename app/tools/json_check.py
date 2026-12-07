@@ -6,6 +6,7 @@ Argument format: a JSON text, for example `{"name": "Ada"}`. Only
 import json
 
 _MAX_CHARS = 2000
+_MAX_KEYS_SHOWN = 10
 
 
 def _reject_constant(name):
@@ -33,6 +34,15 @@ def _describe(value):
     kind = _kind(value)
     if kind == "array":
         return f"array of {len(value)} {'item' if len(value) == 1 else 'items'}"
+    if kind == "object":
+        keys = list(value)
+        shown = ", ".join(keys[:_MAX_KEYS_SHOWN])
+        more = len(keys) - _MAX_KEYS_SHOWN
+        if more > 0:
+            shown += f" and {more} more"
+        if not keys:
+            return "object with no keys"
+        return f"object with keys: {shown}"
     return kind
 
 

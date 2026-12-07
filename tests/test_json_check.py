@@ -6,7 +6,7 @@ from app.tools.json_check import json_check
 
 class JsonCheckTests(unittest.TestCase):
     def test_object(self):
-        self.assertEqual(json_check('{"a": 1}'), "Valid JSON: object")
+        self.assertEqual(json_check('{"a": 1}'), "Valid JSON: object with keys: a")
 
     def test_array(self):
         self.assertEqual(json_check("[1, 2, 3]"), "Valid JSON: array of 3 items")
@@ -26,7 +26,7 @@ class JsonCheckTests(unittest.TestCase):
         self.assertTrue(json_check("[1, 2,]").startswith("Invalid JSON"))
 
     def test_surrounding_whitespace_is_fine(self):
-        self.assertEqual(json_check('  {"a": 1}\n'), "Valid JSON: object")
+        self.assertEqual(json_check('  {"a": 1}\n'), "Valid JSON: object with keys: a")
 
 
 if __name__ == "__main__":
