@@ -8,6 +8,11 @@ import json
 _MAX_CHARS = 2000
 
 
+def _reject_constant(name):
+    """Python accepts NaN and Infinity, but they are not valid JSON."""
+    raise ValueError(f"{name} is not allowed in JSON")
+
+
 def json_check(argument=None):
     """Say whether the text is valid JSON and what kind of value it holds."""
     if argument is not None and not isinstance(argument, str):
@@ -17,7 +22,7 @@ def json_check(argument=None):
     if len(argument) > _MAX_CHARS:
         return f"Input too long (limit {_MAX_CHARS} characters)"
     try:
-        value = json.loads(argument)
+        value = json.loads(argument, parse_constant=_reject_constant)
     except ValueError as exc:
         return f"Invalid JSON: {exc}"
     return f"Valid JSON: {_kind(value)}"
