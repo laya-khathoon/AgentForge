@@ -3,6 +3,7 @@ from app.tools.base_convert import base_convert
 from app.tools.calculator import calculate
 from app.tools.clock import get_current_time
 from app.tools.date_diff import date_diff
+from app.tools.json_check import json_check
 from app.tools.percent_change import percent_change
 from app.tools.stats import stats
 from app.tools.note_lister import list_notes
@@ -35,6 +36,7 @@ TOOLS = {
     "percent_change": percent_change,
     "stats": stats,
     "base_convert": base_convert,
+    "json_check": json_check,
     "list_notes": list_notes,
     "read_note": read_note,
     "save_note": save_note,
