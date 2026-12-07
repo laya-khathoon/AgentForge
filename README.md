@@ -161,6 +161,10 @@ Current tools:
   the base is binary, octal, decimal or hex. Replies with the converted whole
   number. It refuses words, decimals, more than 40 digits and text over 100
   characters, and nothing is evaluated.
+- `json_check` - argument is a JSON text, for example `TOOL: json_check {"a": 1}`.
+  Replies whether it is valid JSON and what it holds: the length of an array or
+  the first ten keys of an object. It refuses empty input, text over 2000
+  characters and `NaN`/`Infinity`, and nothing is evaluated.
 - `list_notes` - no argument, for example `TOOL: list_notes`. Read-only: shows
   the names and sizes of the `.md` and `.txt` files in `notes/` (up to 50), so
   you can see what `save_note` created. It never opens a note.
