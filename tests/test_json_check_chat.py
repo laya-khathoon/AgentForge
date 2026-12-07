@@ -22,7 +22,7 @@ class JsonCheckChatTests(unittest.TestCase):
         chat_fn = Mock(side_effect=["TOOL: json_check [1, 2]", "It is an array."])
         reply = answer_with_tools(chat_fn, [{"role": "user", "content": "is this json?"}], "m")
         self.assertEqual(reply, "It is an array.")
-        self.assertIn("Valid JSON: array", chat_fn.call_args_list[1][0][0][-1]["content"])
+        self.assertIn("Valid JSON: array of 2 items", chat_fn.call_args_list[1][0][0][-1]["content"])
 
 
 if __name__ == "__main__":

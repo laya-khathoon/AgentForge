@@ -25,7 +25,15 @@ def json_check(argument=None):
         value = json.loads(argument, parse_constant=_reject_constant)
     except ValueError as exc:
         return f"Invalid JSON: {exc}"
-    return f"Valid JSON: {_kind(value)}"
+    return f"Valid JSON: {_describe(value)}"
+
+
+def _describe(value):
+    """Kind of value, plus a short detail for arrays and objects."""
+    kind = _kind(value)
+    if kind == "array":
+        return f"array of {len(value)} {'item' if len(value) == 1 else 'items'}"
+    return kind
 
 
 def _kind(value):

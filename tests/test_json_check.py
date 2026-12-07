@@ -9,7 +9,7 @@ class JsonCheckTests(unittest.TestCase):
         self.assertEqual(json_check('{"a": 1}'), "Valid JSON: object")
 
     def test_array(self):
-        self.assertEqual(json_check("[1, 2, 3]"), "Valid JSON: array")
+        self.assertEqual(json_check("[1, 2, 3]"), "Valid JSON: array of 3 items")
 
     def test_scalars(self):
         self.assertEqual(json_check("42"), "Valid JSON: number")
