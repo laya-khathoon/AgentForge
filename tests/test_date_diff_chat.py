@@ -11,7 +11,7 @@ class DateDiffChatTests(unittest.TestCase):
     def test_prompt_mentions_the_tool(self):
         self.assertIn("date_diff", TOOL_PROMPT)
         words = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five",
-                 6: "six", 7: "seven", 8: "eight", 9: "nine", 10: "ten", 11: "eleven", 12: "twelve", 13: "thirteen"}
+                 6: "six", 7: "seven", 8: "eight", 9: "nine", 10: "ten", 11: "eleven", 12: "twelve", 13: "thirteen", 14: "fourteen"}
         self.assertIn(f"{words[len(TOOLS)]} tools", TOOL_PROMPT)
 
     def test_chat_runs_the_tool_and_returns_the_final_reply(self):
