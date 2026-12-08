@@ -165,6 +165,10 @@ Current tools:
   Replies whether it is valid JSON and what it holds: the length of an array or
   the first ten keys of an object. It refuses empty input, text over 2000
   characters and `NaN`/`Infinity`, and nothing is evaluated.
+- `slugify` - argument is a title, for example `TOOL: slugify Hello, World!`.
+  Replies with a URL-friendly slug: lowercase, accents folded to plain letters,
+  words joined by single hyphens, at most 60 characters (cut at a hyphen when
+  it can). It refuses empty input, symbols only and text over 200 characters.
 - `list_notes` - no argument, for example `TOOL: list_notes`. Read-only: shows
   the names and sizes of the `.md` and `.txt` files in `notes/` (up to 50), so
   you can see what `save_note` created. It never opens a note.
