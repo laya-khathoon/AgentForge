@@ -5,7 +5,7 @@ from app.tools.registry import WRITE_TOOLS, ToolError, run_tool
 MAX_TOOL_CALLS = 3
 
 TOOL_PROMPT = (
-    "You have thirteen tools. "
+    "You have fourteen tools. "
     "get_current_time: no argument, tells the current local date and time. "
     "calculate: argument is one arithmetic expression, e.g. TOOL: calculate 2 + 3 * 4. "
     "read_project_file: argument is a path inside this project, e.g. TOOL: read_project_file README.md . "
@@ -16,6 +16,7 @@ TOOL_PROMPT = (
     "stats: argument is a list of numbers, e.g. TOOL: stats 4, 8, 15, 16 . "
     "base_convert: argument is a whole number, 'to' and a base, e.g. TOOL: base_convert 255 to hex . "
     "json_check: argument is a JSON text, e.g. TOOL: json_check {\"a\": 1} . "
+    "slugify: argument is a title, e.g. TOOL: slugify Hello, World! . "
     "list_notes: no argument, lists the notes saved so far, e.g. TOOL: list_notes . "
     "read_note: argument is a note name, reads back one saved note, e.g. TOOL: read_note ideas.md . "
     "save_note: argument is a note name ending in .md or .txt, a colon and the text, "
