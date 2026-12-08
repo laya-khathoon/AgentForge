@@ -2,6 +2,15 @@
 
 Milestones of the build, newest first. The roadmap lives in ROADMAP.md.
 
+## 2026-12-08 - Slugify tool
+
+A fourteenth tool, `slugify`: turns a title into a URL-friendly slug. It
+lowercases, folds accented letters to plain ones, joins words with single
+hyphens and keeps at most 60 characters, cutting at a hyphen when it can. It
+refuses empty input, symbols only and text over 200 characters. The tool-count
+prompt tests now count up to fourteen. Covered by offline tests for results,
+accents, the length cap, refusals, repeatability and the chat loop.
+
 ## 2026-12-07 - JSON check tool
 
 A thirteenth tool, `json_check`: says whether a text is valid JSON and what it
