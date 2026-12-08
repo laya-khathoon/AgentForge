@@ -5,6 +5,7 @@ from app.tools.clock import get_current_time
 from app.tools.date_diff import date_diff
 from app.tools.json_check import json_check
 from app.tools.percent_change import percent_change
+from app.tools.slugify import slugify
 from app.tools.stats import stats
 from app.tools.note_lister import list_notes
 from app.tools.note_reader import read_note
@@ -37,6 +38,7 @@ TOOLS = {
     "stats": stats,
     "base_convert": base_convert,
     "json_check": json_check,
+    "slugify": slugify,
     "list_notes": list_notes,
     "read_note": read_note,
     "save_note": save_note,
