@@ -116,20 +116,41 @@ function note(text) {
   d.className = 'sys'; d.textContent = text;
   log.appendChild(d); log.scrollTop = log.scrollHeight;
 }
+function grow() {
+  box.style.height = 'auto';
+  box.style.height = Math.min(box.scrollHeight, 160) + 'px';
+}
+box.addEventListener('input', grow);
+document.querySelectorAll('.chip').forEach((chip) => {
+  chip.addEventListener('click', () => { box.value = chip.textContent; box.focus(); });
+});
 note('AgentForge web chat. Commands: /tools, /plan <request>, /reset.');
 document.getElementById('f').addEventListener('submit', async (e) => {
   e.preventDefault();
   const text = box.value.trim();
-  if (!text) return;
-  box.value = '';
+  if (!text || send.disabled) return;
+  box.value = ''; grow();
   add(text, 'you');
+  const waiting = add('Thinking...', 'bot');
+  send.disabled = true;
   try {
     const r = await fetch('/api/chat', { method: 'POST',
       headers: {'Content-Type': 'application/json'},
       body: JSON.stringify({message: text}) });
     const data = await r.json();
-    add(data.reply || data.error || 'No reply.', 'bot');
-  } catch (err) { note('Could not reach the server.'); }
+    waiting.textContent = data.reply || data.error || 'No reply.';
+  } catch (err) {
+    waiting.textContent = 'Could not reach the server.';
+  } finally {
+    send.disabled = false; box.focus();
+    log.scrollTop = log.scrollHeight;
+  }
+});
+box.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' && !e.shiftKey) {
+    e.preventDefault();
+    document.getElementById('f').requestSubmit();
+  }
 });
 </script>
 </body>
