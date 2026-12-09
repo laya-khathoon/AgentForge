@@ -42,6 +42,10 @@ PAGE = """<!doctype html>
     --text:#e9eef4; --muted:#93a1b0; --accent:#3b82f6; --accent-soft:#1e3a5f;
     --you:#1d4ed8; --radius:14px;
   }
+  @media (prefers-color-scheme: light) {
+    :root { --bg:#f4f6fa; --panel:#ffffff; --panel-2:#e9eef5; --line:#d8e0ea;
+            --text:#16202b; --muted:#5b6b7c; --accent:#1d4ed8; --accent-soft:#e2ecff; }
+  }
   * { box-sizing:border-box; }
   body { margin:0; font:15px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;
          background:var(--bg); color:var(--text); min-height:100vh;
@@ -78,13 +82,16 @@ PAGE = """<!doctype html>
                 color:#fff; font-weight:600; cursor:pointer; }
   button.send:disabled { opacity:.5; cursor:not-allowed; }
   .hint { color:var(--muted); font-size:12px; padding-top:6px; }
+  .sr { position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden; }
+  :focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
   @media (max-width:600px) { main { padding:12px; } .msg { max-width:100%; } }
+  @media (prefers-reduced-motion: reduce) { * { transition:none !important; } }
 </style>
 </head>
 <body>
-<header><span class="dot"></span><h1>AgentForge</h1><small>__SUBTITLE__</small></header>
+<header><span class="dot" aria-hidden="true"></span><h1>AgentForge</h1><small>__SUBTITLE__</small></header>
 <main>
-<div id="log"></div>
+<div id="log" role="log" aria-live="polite" aria-label="Conversation"></div>
 <div class="chips" id="chips">
   <button class="chip" type="button">/tools</button>
   <button class="chip" type="button">what time is it?</button>
@@ -92,6 +99,7 @@ PAGE = """<!doctype html>
   <button class="chip" type="button">/reset</button>
 </div>
 <form id="f">
+  <label class="sr" for="t">Message</label>
   <textarea id="t" rows="1" autocomplete="off" placeholder="Type a message. Commands: /tools /plan /reset"></textarea>
   <button class="send" id="s" type="submit">Send</button>
 </form>
@@ -105,7 +113,8 @@ function add(text, cls) {
   const row = document.createElement('div');
   row.className = 'row ' + cls;
   const who = document.createElement('span');
-  who.className = 'who'; who.textContent = cls === 'you' ? 'You' : 'AF';
+  who.className = 'who'; who.setAttribute('aria-hidden', 'true');
+  who.textContent = cls === 'you' ? 'You' : 'AF';
   const msg = document.createElement('div');
   msg.className = 'msg'; msg.textContent = text;
   row.append(who, msg); log.appendChild(row); log.scrollTop = log.scrollHeight;
