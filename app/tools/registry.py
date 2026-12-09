@@ -13,6 +13,7 @@ from app.tools.note_reader import read_note
 from app.tools.note_writer import save_note
 from app.tools.file_reader import FileReadError, read_project_file
 from app.tools.unit_convert import unit_convert
+from app.tools.url_parts import url_parts
 from app.tools.word_count import word_count
 
 
@@ -39,6 +40,7 @@ TOOLS = {
     "stats": stats,
     "base_convert": base_convert,
     "json_check": json_check,
+    "url_parts": url_parts,
     "hash_text": hash_text,
     "slugify": slugify,
     "list_notes": list_notes,
