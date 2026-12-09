@@ -2,9 +2,10 @@
 
 A local-first AI assistant built in Python. **Status: tool-using chat milestone.**
 It sends messages to a model running in Ollama on your computer, keeps a short
-conversation in memory, and can use fourteen tools: time, calculator, read-only
+conversation in memory, and can use sixteen tools: time, calculator, read-only
 file reader, word count, unit conversion, date difference, percent change,
-`stats`, `base_convert`, `json_check`, `slugify`, `list_notes`, `read_note`, and `save_note`. Only `save_note` writes (a new file in `notes/`), and only after you
+`stats`, `base_convert`, `json_check`, `slugify`, `hash_text`, `url_parts`,
+`list_notes`, `read_note`, and `save_note`. Only `save_note` writes (a new file in `notes/`), and only after you
 type yes. It is not an autonomous agent yet: it cannot browse or run commands.
 
 ## What you need
@@ -169,6 +170,16 @@ Current tools:
   Replies with a URL-friendly slug: lowercase, accents folded to plain letters,
   words joined by single hyphens, at most 60 characters (cut at a hyphen when
   it can). It refuses empty input, symbols only and text over 200 characters.
+- `hash_text` - argument is some text, for example `TOOL: hash_text hello world`.
+  Replies with the SHA-256 fingerprint of that text and how many characters it
+  has, so two texts can be compared without reading them. Only `hashlib` is
+  used; it refuses empty input and text over 5000 characters.
+- `url_parts` - argument is a full URL, for example
+  `TOOL: url_parts https://example.com/page?x=1`. Replies with the scheme,
+  host, port (when given), path, query keys and fragment. It only reads the
+  address as text and never opens a connection, so nothing is fetched. It
+  refuses text without a scheme, spaces, a non-numeric port and text over 500
+  characters.
 - `list_notes` - no argument, for example `TOOL: list_notes`. Read-only: shows
   the names and sizes of the `.md` and `.txt` files in `notes/` (up to 50), so
   you can see what `save_note` created. It never opens a note.
