@@ -2,6 +2,21 @@
 
 Milestones of the build, newest first. The roadmap lives in ROADMAP.md.
 
+## 2026-12-09 - Hash and URL tools, a clearer web page
+
+Two more read-only tools. `hash_text` answers with the SHA-256 fingerprint of a
+text and its length, so two texts can be compared without reading them.
+`url_parts` splits a web address into scheme, host, port, path, query keys and
+fragment; it reads the address as text and never fetches it. Both are covered
+by offline tests for results and refusals, and the tool-count prompt tests now
+count up to sixteen.
+
+The web page is rebuilt: a labelled header, one bubble per message with a
+sender chip, example-command chips, a text box that grows as you type,
+Enter-to-send (Shift+Enter for a new line), a disabled Send while a reply is
+on its way, a light theme that follows the system setting, and screen-reader
+labels on the conversation log.
+
 ## 2026-12-08 - Slugify tool
 
 A fourteenth tool, `slugify`: turns a title into a URL-friendly slug. It
