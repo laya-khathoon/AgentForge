@@ -37,37 +37,88 @@ PAGE = """<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AgentForge</title>
 <style>
-  body { margin:0; font:15px/1.6 system-ui,sans-serif; background:#101418; color:#e8edf2;
-         display:flex; flex-direction:column; height:100vh; }
-  header { padding:12px 18px; border-bottom:1px solid #232b33; font-weight:600; }
-  header small { color:#8b98a5; font-weight:400; margin-left:8px; }
-  #log { flex:1; overflow-y:auto; padding:18px; display:flex; flex-direction:column; gap:10px; }
-  .msg { max-width:70ch; padding:10px 14px; border-radius:10px; white-space:pre-wrap; }
-  .you { align-self:flex-end; background:#1f6feb; color:#fff; }
-  .bot { align-self:flex-start; background:#1b232b; border:1px solid #2a3540; }
-  .sys { align-self:center; color:#8b98a5; font-size:13px; }
-  form { display:flex; gap:10px; padding:12px 18px; border-top:1px solid #232b33; }
-  input { flex:1; padding:12px 14px; border-radius:8px; border:1px solid #2a3540;
-          background:#0c1014; color:#e8edf2; font-size:15px; }
-  button { padding:12px 20px; border-radius:8px; border:0; background:#1f6feb;
-           color:#fff; font-weight:600; cursor:pointer; }
+  :root {
+    --bg:#0e1116; --panel:#161c24; --panel-2:#1c242e; --line:#26313d;
+    --text:#e9eef4; --muted:#93a1b0; --accent:#3b82f6; --accent-soft:#1e3a5f;
+    --you:#1d4ed8; --radius:14px;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; font:15px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;
+         background:var(--bg); color:var(--text); min-height:100vh;
+         display:flex; flex-direction:column; }
+  header { display:flex; align-items:center; gap:10px; padding:14px 20px;
+           background:var(--panel); border-bottom:1px solid var(--line); }
+  .dot { width:9px; height:9px; border-radius:50%; background:#22c55e; flex:none; }
+  header h1 { font-size:16px; margin:0; letter-spacing:.2px; }
+  header small { color:var(--muted); font-weight:400; font-size:13px; }
+  main { flex:1; width:100%; max-width:820px; margin:0 auto; padding:18px;
+         display:flex; flex-direction:column; min-height:0; }
+  #log { flex:1; overflow-y:auto; display:flex; flex-direction:column; gap:12px;
+         padding-right:4px; }
+  .row { display:flex; gap:10px; align-items:flex-end; }
+  .row.you { flex-direction:row-reverse; }
+  .who { width:26px; height:26px; border-radius:8px; flex:none; display:grid;
+         place-items:center; font-size:11px; font-weight:700; color:#fff;
+         background:var(--accent); }
+  .row.bot .who { background:var(--panel-2); color:var(--muted); }
+  .msg { max-width:70ch; padding:11px 14px; border-radius:var(--radius);
+         white-space:pre-wrap; word-break:break-word; background:var(--panel);
+         border:1px solid var(--line); }
+  .row.you .msg { background:var(--you); border-color:transparent; color:#fff; }
+  .sys { align-self:center; color:var(--muted); font-size:13px; text-align:center; }
+  .chips { display:flex; flex-wrap:wrap; gap:8px; padding:10px 0 2px; }
+  .chip { border:1px solid var(--line); background:var(--panel); color:var(--text);
+          border-radius:999px; padding:6px 12px; font-size:13px; cursor:pointer; }
+  .chip:hover { background:var(--accent-soft); border-color:var(--accent); }
+  form { display:flex; gap:10px; padding-top:10px; }
+  textarea { flex:1; resize:none; min-height:48px; max-height:160px; padding:12px 14px;
+             border-radius:12px; border:1px solid var(--line); background:var(--panel);
+             color:var(--text); font:inherit; }
+  button.send { padding:0 20px; border-radius:12px; border:0; background:var(--accent);
+                color:#fff; font-weight:600; cursor:pointer; }
+  button.send:disabled { opacity:.5; cursor:not-allowed; }
+  .hint { color:var(--muted); font-size:12px; padding-top:6px; }
+  @media (max-width:600px) { main { padding:12px; } .msg { max-width:100%; } }
 </style>
 </head>
 <body>
-<header>AgentForge<small>__SUBTITLE__</small></header>
+<header><span class="dot"></span><h1>AgentForge</h1><small>__SUBTITLE__</small></header>
+<main>
 <div id="log"></div>
-<form id="f"><input id="t" autocomplete="off" placeholder="Type a message. Commands: /tools /plan /reset"><button>Send</button></form>
+<div class="chips" id="chips">
+  <button class="chip" type="button">/tools</button>
+  <button class="chip" type="button">what time is it?</button>
+  <button class="chip" type="button">summarise the README file</button>
+  <button class="chip" type="button">/reset</button>
+</div>
+<form id="f">
+  <textarea id="t" rows="1" autocomplete="off" placeholder="Type a message. Commands: /tools /plan /reset"></textarea>
+  <button class="send" id="s" type="submit">Send</button>
+</form>
+<div class="hint">Enter sends, Shift+Enter adds a line. A write tool asks first: reply yes to allow.</div>
+</main>
 <script>
 const log = document.getElementById('log');
+const box = document.getElementById('t');
+const send = document.getElementById('s');
 function add(text, cls) {
+  const row = document.createElement('div');
+  row.className = 'row ' + cls;
+  const who = document.createElement('span');
+  who.className = 'who'; who.textContent = cls === 'you' ? 'You' : 'AF';
+  const msg = document.createElement('div');
+  msg.className = 'msg'; msg.textContent = text;
+  row.append(who, msg); log.appendChild(row); log.scrollTop = log.scrollHeight;
+  return msg;
+}
+function note(text) {
   const d = document.createElement('div');
-  d.className = 'msg ' + cls; d.textContent = text;
+  d.className = 'sys'; d.textContent = text;
   log.appendChild(d); log.scrollTop = log.scrollHeight;
 }
-add('AgentForge web chat. Commands: /tools, /plan <request>, /reset.', 'sys');
+note('AgentForge web chat. Commands: /tools, /plan <request>, /reset.');
 document.getElementById('f').addEventListener('submit', async (e) => {
   e.preventDefault();
-  const box = document.getElementById('t');
   const text = box.value.trim();
   if (!text) return;
   box.value = '';
@@ -78,7 +129,7 @@ document.getElementById('f').addEventListener('submit', async (e) => {
       body: JSON.stringify({message: text}) });
     const data = await r.json();
     add(data.reply || data.error || 'No reply.', 'bot');
-  } catch (err) { add('Could not reach the server.', 'sys'); }
+  } catch (err) { note('Could not reach the server.'); }
 });
 </script>
 </body>
