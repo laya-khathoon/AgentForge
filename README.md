@@ -229,12 +229,20 @@ From the project folder:
 python -m unittest discover -s tests -t . -v
 ```
 
-The tests use mock responses and do not need Ollama or a model download. They
+The suite is 279 tests in 63 files. They use mock responses and need no
+running Ollama and no model download. They
 cover the HTTP request format, reply parsing, server failures, conversation
 history, reset/exit behavior, the model option, the tool parser, the
 calculator, the read-only file tool, the approval prompt, the note tool, and the
 tool-using answer loop. Passing
 these tests does not prove a real model is installed or working on your laptop.
+
+The web-UI tests need one extra development package, because FastAPI's test
+client is built on it:
+
+```text
+pip install httpx
+```
 
 ## Project structure
 
