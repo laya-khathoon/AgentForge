@@ -264,7 +264,11 @@ requirements.txt   FastAPI and uvicorn for the web UI; the terminal chat needs n
 
 All seven roadmap phases are done: local chat, conversation memory, tools,
 approved writes, planning, a web UI and packaging. The agent runs fully
-locally and every write still needs a typed yes. See ROADMAP.md.
+locally and every write still needs a typed yes.
+
+Where the rest of the detail lives: `ROADMAP.md` has the seven phases and what
+each one added, `CHANGELOG.md` lists every milestone newest first with the date
+it landed, and `CONTRIBUTING.md` covers running the tests and adding a tool.
 
 ## References
 
