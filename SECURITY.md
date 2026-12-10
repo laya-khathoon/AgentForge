@@ -1,0 +1,29 @@
+# Security
+
+AgentForge runs on your own computer and is built to stay there.
+
+## What the agent can do
+
+- Read files inside the project folder only. The reader refuses paths that resolve outside it.
+- Write one thing: a new note file in `notes/`, and only after you type `yes` at the approval prompt.
+- Call the sixteen tools listed in `app/tools/registry.py`. Nothing else is reachable.
+
+## What it cannot do
+
+- Run shell commands.
+- Browse the web.
+- Delete or overwrite a file.
+- Accept connections from other machines: the local web UI binds to `127.0.0.1`.
+
+## The optional hosted demo
+
+The hosted demo talks to an OpenAI-compatible API instead of local Ollama, so
+messages leave the machine and go to that provider. Notes saved there sit on the
+host's temporary disk and disappear when the server restarts. Keep the API key
+in the host's private settings, never in the repository.
+
+## Reporting a problem
+
+Open an issue at https://github.com/laya-khathoon/AgentForge/issues. For
+anything that should not be public, email jannathlaya@gmail.com. Please do not
+put a real API key in a report.
