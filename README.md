@@ -226,10 +226,10 @@ only tool that writes is `save_note`, and only after you type yes.
 From the project folder:
 
 ```text
-python -m unittest discover -s tests -t . -v
+python -m pytest -q
 ```
 
-The suite is 279 tests in 63 files. They use mock responses and need no
+The suite is 293 tests in 65 files. They use mock responses and need no
 running Ollama and no model download. They
 cover the HTTP request format, reply parsing, server failures, conversation
 history, reset/exit behavior, the model option, the tool parser, the
