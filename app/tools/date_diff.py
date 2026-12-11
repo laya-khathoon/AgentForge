@@ -3,22 +3,24 @@
 Argument format: `<date> to <date>` with dates written as YYYY-MM-DD, for
 example `2026-11-27 to 2026-12-25`. Only the standard library parser is used.
 """
+
+from __future__ import annotations
 from datetime import date
 
 _MAX_CHARS = 100
 
 
-def _parse_date(text):
+def _parse_date(text: str) -> date:
     """Return a date for YYYY-MM-DD text, or raise ValueError."""
     return date.fromisoformat(text.strip())
 
 
-def _days_between(first, second):
+def _days_between(first: date, second: date) -> int:
     """Signed number of days from first to second."""
     return (second - first).days
 
 
-def _describe(days):
+def _describe(days: int) -> str:
     """Turn a day count into text such as '28 days (4 weeks)'."""
     size = abs(days)
     weeks, rest = divmod(size, 7)
@@ -31,7 +33,7 @@ def _describe(days):
     return f"{size} {label} ({' '.join(parts)})"
 
 
-def date_diff(argument=None):
+def date_diff(argument: str | None = None) -> str:
     """Return how many days lie between `<date> to <date>` as text."""
     if argument is not None and not isinstance(argument, str):
         return "Cannot compare: give text like '2026-11-27 to 2026-12-25'"
