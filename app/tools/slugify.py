@@ -2,6 +2,8 @@
 
 Argument format: any short text, for example `Hello, World!`.
 """
+
+from __future__ import annotations
 import re
 import unicodedata
 
@@ -9,7 +11,7 @@ _MAX_INPUT_CHARS = 200
 _MAX_SLUG_CHARS = 60
 
 
-def slugify(argument=None):
+def slugify(argument: str | None = None) -> str:
     """Lowercase the text and join its words with single hyphens."""
     if argument is not None and not isinstance(argument, str):
         return "Cannot make a slug: give some text"
@@ -24,13 +26,13 @@ def slugify(argument=None):
     return f"Slug: {_shorten(slug)}"
 
 
-def _fold_accents(text):
+def _fold_accents(text: str) -> str:
     """Turn letters like e-acute into plain e; drop what has no plain form."""
     decomposed = unicodedata.normalize("NFKD", text)
     return "".join(ch for ch in decomposed if not unicodedata.combining(ch))
 
 
-def _shorten(slug):
+def _shorten(slug: str) -> str:
     """Keep at most _MAX_SLUG_CHARS characters, cutting at a hyphen if possible."""
     if len(slug) <= _MAX_SLUG_CHARS:
         return slug
