@@ -1,9 +1,11 @@
 """Fourth AgentForge tool: count the words, lines and characters in a text."""
 
+from __future__ import annotations
+
 _MAX_CHARS = 20000
 
 
-def word_count(text=None):
+def word_count(text: str | None = None) -> str:
     """Return the word, line and character counts of `text` as one line of text."""
     if text is not None and not isinstance(text, str):
         return "Cannot count: give some text"
