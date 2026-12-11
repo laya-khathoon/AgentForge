@@ -4,11 +4,13 @@ Argument format: numbers separated by commas or spaces, for example
 `4, 8, 15, 16`. Only float parsing is used, nothing is evaluated.
 """
 
+from __future__ import annotations
+
 _MAX_CHARS = 500
 _MAX_NUMBERS = 100
 
 
-def _parse_numbers(text):
+def _parse_numbers(text: str) -> list[float]:
     """Return a list of finite floats from comma or space separated text."""
     values = []
     for piece in text.replace(",", " ").split():
@@ -19,12 +21,12 @@ def _parse_numbers(text):
     return values
 
 
-def _mean(values):
+def _mean(values: list[float]) -> float:
     """Average of a non-empty list."""
     return sum(values) / len(values)
 
 
-def _median(values):
+def _median(values: list[float]) -> float:
     """Middle value of a non-empty list (average of the two middle ones if even)."""
     ordered = sorted(values)
     middle = len(ordered) // 2
@@ -33,14 +35,14 @@ def _median(values):
     return (ordered[middle - 1] + ordered[middle]) / 2
 
 
-def _show(value):
+def _show(value: float) -> str:
     """Show whole numbers without a trailing .0 and round others to 4 places."""
     if value == int(value):
         return str(int(value))
     return f"{round(value, 4):g}"
 
 
-def stats(argument=None):
+def stats(argument: str | None = None) -> str:
     """Return count, sum, mean, median, min and max for a list of numbers."""
     if argument is not None and not isinstance(argument, str):
         return "Cannot compute: give text like '4, 8, 15, 16'"
