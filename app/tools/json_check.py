@@ -3,18 +3,20 @@
 Argument format: a JSON text, for example `{"name": "Ada"}`. Only
 `json.loads` is used, nothing is evaluated.
 """
+
+from __future__ import annotations
 import json
 
 _MAX_CHARS = 2000
 _MAX_KEYS_SHOWN = 10
 
 
-def _reject_constant(name):
+def _reject_constant(name: str) -> None:
     """Python accepts NaN and Infinity, but they are not valid JSON."""
     raise ValueError(f"{name} is not allowed in JSON")
 
 
-def json_check(argument=None):
+def json_check(argument: str | None = None) -> str:
     """Say whether the text is valid JSON and what kind of value it holds."""
     if argument is not None and not isinstance(argument, str):
         return "Cannot check: give JSON as text, for example {\"a\": 1}"
@@ -29,7 +31,7 @@ def json_check(argument=None):
     return f"Valid JSON: {_describe(value)}"
 
 
-def _describe(value):
+def _describe(value: object) -> str:
     """Kind of value, plus a short detail for arrays and objects."""
     kind = _kind(value)
     if kind == "array":
@@ -46,7 +48,7 @@ def _describe(value):
     return kind
 
 
-def _kind(value):
+def _kind(value: object) -> str:
     """Name the JSON type of a parsed value."""
     if value is None:
         return "null"
