@@ -4,10 +4,12 @@ Argument format: `<old> to <new>`, for example `80 to 100`. Only float
 parsing is used, nothing is evaluated.
 """
 
+from __future__ import annotations
+
 _MAX_CHARS = 100
 
 
-def _parse_number(text):
+def _parse_number(text: str) -> float:
     """Return a finite float for the text, or raise ValueError."""
     value = float(text.strip())
     if value != value or value in (float("inf"), float("-inf")):
@@ -15,19 +17,19 @@ def _parse_number(text):
     return value
 
 
-def _change(old, new):
+def _change(old: float, new: float) -> float:
     """Percentage change from old to new. The old value must not be zero."""
     return (new - old) / abs(old) * 100
 
 
-def _format_number(value):
+def _format_number(value: float) -> str:
     """Show whole numbers without a trailing .0."""
     if value == int(value):
         return str(int(value))
     return f"{value:g}"
 
 
-def percent_change(argument=None):
+def percent_change(argument: str | None = None) -> str:
     """Return the percentage change for `<old> to <new>` as text."""
     if argument is not None and not isinstance(argument, str):
         return "Cannot compare: give text like '80 to 100'"
