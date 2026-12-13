@@ -5,7 +5,7 @@ from app.tools.registry import WRITE_TOOLS, ToolError, run_tool
 MAX_TOOL_CALLS = 3
 
 TOOL_PROMPT = (
-    "You have sixteen tools. "
+    "You have nineteen tools. "
     "get_current_time: no argument, tells the current local date and time. "
     "calculate: argument is one arithmetic expression, e.g. TOOL: calculate 2 + 3 * 4. "
     "read_project_file: argument is a path inside this project, e.g. TOOL: read_project_file README.md . "
@@ -21,6 +21,12 @@ TOOL_PROMPT = (
     "e.g. TOOL: hash_text hello world . "
     "url_parts: argument is a full URL, answers with its scheme, host, path and query keys "
     "without fetching it, e.g. TOOL: url_parts https://example.com/page?x=1 . "
+    "word_frequency: argument is some text, answers with the five words it repeats most, "
+    "e.g. TOOL: word_frequency the cat and the hat . "
+    "date_add: argument is a date, 'plus' or 'minus' and a number of days, "
+    "e.g. TOOL: date_add 2026-12-13 plus 30 . "
+    "ip_check: argument is an IPv4 or IPv6 address, answers whether it is valid and "
+    "whether it is private, loopback or public, e.g. TOOL: ip_check 192.168.1.1 . "
     "list_notes: no argument, lists the notes saved so far, e.g. TOOL: list_notes . "
     "read_note: argument is a note name, reads back one saved note, e.g. TOOL: read_note ideas.md . "
     "save_note: argument is a note name ending in .md or .txt, a colon and the text, "
