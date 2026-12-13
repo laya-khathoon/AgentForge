@@ -2,8 +2,10 @@
 from app.tools.base_convert import base_convert
 from app.tools.calculator import calculate
 from app.tools.clock import get_current_time
+from app.tools.date_add import date_add
 from app.tools.date_diff import date_diff
 from app.tools.hash_text import hash_text
+from app.tools.ip_check import ip_check
 from app.tools.json_check import json_check
 from app.tools.percent_change import percent_change
 from app.tools.slugify import slugify
@@ -15,6 +17,7 @@ from app.tools.file_reader import FileReadError, read_project_file
 from app.tools.unit_convert import unit_convert
 from app.tools.url_parts import url_parts
 from app.tools.word_count import word_count
+from app.tools.word_frequency import word_frequency
 
 
 # Tools that change something. They only run after the user types yes.
@@ -34,12 +37,15 @@ TOOLS = {
     "calculate": calculate,
     "read_project_file": read_project_file,
     "word_count": word_count,
+    "word_frequency": word_frequency,
     "unit_convert": unit_convert,
     "date_diff": date_diff,
+    "date_add": date_add,
     "percent_change": percent_change,
     "stats": stats,
     "base_convert": base_convert,
     "json_check": json_check,
+    "ip_check": ip_check,
     "url_parts": url_parts,
     "hash_text": hash_text,
     "slugify": slugify,
