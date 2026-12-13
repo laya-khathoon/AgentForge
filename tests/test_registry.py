@@ -30,6 +30,19 @@ class RegistryTests(unittest.TestCase):
         self.assertEqual(WRITE_TOOLS, frozenset({"save_note"}))
         self.assertTrue(WRITE_TOOLS <= set(TOOLS))
 
+    def test_word_frequency_is_registered_and_runs(self):
+        self.assertIn("word_frequency", TOOLS)
+        self.assertIn("the 2", run_tool("word_frequency", "the cat and the hat"))
+
+    def test_date_add_is_registered_and_runs(self):
+        self.assertIn("date_add", TOOLS)
+        self.assertIn("2027-01-12", run_tool("date_add", "2026-12-13 plus 30"))
+
+    def test_ip_check_is_registered_and_runs(self):
+        self.assertIn("ip_check", TOOLS)
+        self.assertEqual(run_tool("ip_check", "10.0.0.1"),
+                         "10.0.0.1 is a valid IPv4 address (private)")
+
     def test_unknown_tool_is_refused(self):
         with self.assertRaises(ToolError):
             run_tool("delete_everything")
