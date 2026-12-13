@@ -2,6 +2,17 @@
 
 Milestones of the build, newest first. The roadmap lives in ROADMAP.md.
 
+## 2026-12-13 - Word frequency, date arithmetic and IP checks
+
+Three more read-only tools, all standard library. `word_frequency` lists the
+five words a text repeats most, ignoring case, punctuation and words shorter
+than three letters. `date_add` answers "2026-12-13 plus 30" with the date it
+reaches and its weekday, and refuses impossible dates and huge day counts.
+`ip_check` says whether a text is a valid IPv4 or IPv6 address and whether it
+is loopback, link-local, private, multicast or public, without any network
+lookup. The tool-count prompt tests now count up to nineteen, and the three
+tools are covered by offline tests for results and refusals.
+
 ## 2026-12-09 - Hash and URL tools, a clearer web page
 
 Two more read-only tools. `hash_text` answers with the SHA-256 fingerprint of a
