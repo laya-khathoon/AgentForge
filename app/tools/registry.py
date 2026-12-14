@@ -4,11 +4,14 @@ from app.tools.calculator import calculate
 from app.tools.clock import get_current_time
 from app.tools.date_add import date_add
 from app.tools.date_diff import date_diff
+from app.tools.extract_contacts import extract_contacts
 from app.tools.hash_text import hash_text
 from app.tools.ip_check import ip_check
 from app.tools.json_check import json_check
 from app.tools.percent_change import percent_change
+from app.tools.roman_numerals import roman_numerals
 from app.tools.slugify import slugify
+from app.tools.sort_lines import sort_lines
 from app.tools.stats import stats
 from app.tools.note_lister import list_notes
 from app.tools.note_reader import read_note
@@ -49,6 +52,9 @@ TOOLS = {
     "url_parts": url_parts,
     "hash_text": hash_text,
     "slugify": slugify,
+    "roman_numerals": roman_numerals,
+    "extract_contacts": extract_contacts,
+    "sort_lines": sort_lines,
     "list_notes": list_notes,
     "read_note": read_note,
     "save_note": save_note,
