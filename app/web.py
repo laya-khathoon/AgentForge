@@ -96,6 +96,8 @@ PAGE = """<!doctype html>
   <button class="chip" type="button">/tools</button>
   <button class="chip" type="button">what time is it?</button>
   <button class="chip" type="button">summarise the README file</button>
+  <button class="chip" type="button">1987 in Roman numerals</button>
+  <button class="chip" type="button">find the emails in this text</button>
   <button class="chip" type="button">/reset</button>
 </div>
 <form id="f">
