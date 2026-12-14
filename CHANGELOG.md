@@ -2,6 +2,16 @@
 
 Milestones of the build, newest first. The roadmap lives in ROADMAP.md.
 
+## 2026-12-14 - Roman numerals, contact extraction and line sorting
+
+Three more read-only tools, all standard library. `roman_numerals` turns 1987
+into MCMLXXXVII and back, refusing numbers outside 1 to 3999 and numerals that
+are not written the classic way (`IIII`, `VX`). `extract_contacts` lists the
+email addresses and links in a pasted text, each once and in order, without
+fetching anything. `sort_lines` sorts a pasted list, dropping blank lines and
+exact duplicates and saying how many it dropped. The tool-count prompt tests
+now count up to twenty-two, and the suite is 348 tests in 74 files.
+
 ## 2026-12-13 - Word frequency, date arithmetic and IP checks
 
 Three more read-only tools, all standard library. `word_frequency` lists the
