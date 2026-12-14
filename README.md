@@ -2,11 +2,12 @@
 
 A local-first AI assistant built in Python. **Status: tool-using chat milestone.**
 It sends messages to a model running in Ollama on your computer, keeps a short
-conversation in memory, and can use nineteen tools: time, calculator,
+conversation in memory, and can use twenty-two tools: time, calculator,
 read-only file reader, word count, word frequency, unit conversion, date
 difference, date arithmetic, percent change, `stats`, `base_convert`,
-`json_check`, `slugify`, `hash_text`, `url_parts`, `ip_check`, `list_notes`,
-`read_note`, and `save_note`. Only `save_note` writes (a new file in `notes/`), and only after you
+`json_check`, `slugify`, `roman_numerals`, `extract_contacts`, `sort_lines`,
+`hash_text`, `url_parts`, `ip_check`, `list_notes`, `read_note`, and
+`save_note`. Only `save_note` writes (a new file in `notes/`), and only after you
 type yes. It is not an autonomous agent yet: it cannot browse or run commands.
 
 ## What you need
@@ -171,6 +172,18 @@ Current tools:
   Replies with a URL-friendly slug: lowercase, accents folded to plain letters,
   words joined by single hyphens, at most 60 characters (cut at a hyphen when
   it can). It refuses empty input, symbols only and text over 200 characters.
+- `roman_numerals` - argument is a whole number or a Roman numeral, for
+  example `TOOL: roman_numerals 1987` or `TOOL: roman_numerals MCMLXXXVII`.
+  Replies with the other form. It refuses numbers outside 1 to 3999 and
+  numerals that are not written the classic way (`IIII`, `VX`).
+- `extract_contacts` - argument is some text, for example
+  `TOOL: extract_contacts write to a@b.com or see https://example.com`. Replies
+  with the email addresses and links it found, each listed once and in the
+  order they appeared. Nothing is fetched or opened.
+- `sort_lines` - argument is text with one item per line, for example
+  `TOOL: sort_lines` with `b` and `a` on separate lines. Replies with the lines
+  sorted (ignoring case) after dropping blank lines and exact duplicates, and
+  says how many it read and how many it dropped.
 - `hash_text` - argument is some text, for example `TOOL: hash_text hello world`.
   Replies with the SHA-256 fingerprint of that text and how many characters it
   has, so two texts can be compared without reading them. Only `hashlib` is
@@ -230,11 +243,12 @@ From the project folder:
 python -m pytest -q
 ```
 
-The suite is 334 tests in 67 files. They use mock responses and need no
+The suite is 348 tests in 74 files. They use mock responses and need no
 running Ollama and no model download. They
 cover the HTTP request format, reply parsing, server failures, conversation
 history, reset/exit behavior, the model option, the tool parser, the
-calculator, the read-only file tool, the approval prompt, the note tool, and the
+calculator, the read-only file tool, the approval prompt, the note tool, the
+three text tools (`roman_numerals`, `extract_contacts`, `sort_lines`) and the
 tool-using answer loop. Passing
 these tests does not prove a real model is installed or working on your laptop.
 
