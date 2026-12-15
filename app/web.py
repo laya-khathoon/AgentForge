@@ -6,13 +6,16 @@ Then open http://127.0.0.1:8000 in a browser.
 
 The web chat uses the same tool loop as the terminal. A write tool still
 needs approval: the reply asks, and only typing yes as the next message runs
-it. Everything stays on the local machine; bind to 127.0.0.1 only.
+it. Each visitor gets their own conversation, kept in a session cookie, so
+people sharing a hosted demo never see each other's messages or approvals.
+Everything stays on the local machine; bind to 127.0.0.1 only.
 """
 import os
+import secrets
 import time
 from collections import deque
 
-from fastapi import FastAPI, Request
+from fastapi import FastAPI, Request, Response
 from fastapi.responses import HTMLResponse, JSONResponse
 from pydantic import BaseModel, Field
 
@@ -29,6 +32,15 @@ MAX_MESSAGE_CHARS = 4000
 # burn the hosted model's free daily quota. In-memory; resets on restart.
 RATE_LIMIT = 20
 RATE_WINDOW_SECONDS = 3600
+
+# Every visitor gets their own conversation, keyed by this cookie. Before this
+# each visitor shared one session, so one person's message could land in the
+# next person's chat and one person could approve another person's pending
+# write. The store lives in memory and is bounded: when it fills up the oldest
+# visitor is dropped and simply starts a new conversation.
+SESSION_COOKIE = "af_session"
+SESSION_MAX_AGE = 6 * 60 * 60
+MAX_SESSIONS = 500
 
 PAGE = """<!doctype html>
 <html lang="en">
@@ -219,16 +231,37 @@ def create_app(chat_fn=None, model=None):
             return True
         hits.append(now)
         return False
-    session = {"history": _new_history(), "pending": None}
+    sessions = {}
 
-    def _trim():
+    def _set_session_cookie(response, token):
+        response.set_cookie(
+            SESSION_COOKIE, token, max_age=SESSION_MAX_AGE, httponly=True,
+            samesite="lax", secure=os.environ.get("AGENTFORGE_PUBLIC") == "1",
+        )
+
+    def _visitor_session(request):
+        """Return (token, session, is_new) for this visitor's cookie.
+
+        A request without a known cookie starts an empty conversation, so two
+        people using the same demo never share history or a pending approval.
+        """
+        token = request.cookies.get(SESSION_COOKIE)
+        if token and token in sessions:
+            return token, sessions[token], False
+        token = secrets.token_urlsafe(24)
+        sessions[token] = {"history": _new_history(), "pending": None}
+        while len(sessions) > MAX_SESSIONS:
+            sessions.pop(next(iter(sessions)))
+        return token, sessions[token], True
+
+    def _trim(session):
         history = session["history"]
         session["history"] = [history[0]] + history[1:][-2 * MAX_TURNS:]
 
     def _approve_or_raise(name, argument):
         raise PendingApproval(name, argument)
 
-    def _ask(text):
+    def _ask(session, text):
         if text.lower().startswith("/plan"):
             request = text[5:].strip()
             if not request:
@@ -241,10 +274,10 @@ def create_app(chat_fn=None, model=None):
         pending = session["history"] + [{"role": "user", "content": text}]
         reply = answer_with_tools(chat_fn, pending, model, approve=_approve_or_raise)
         session["history"] = pending + [{"role": "assistant", "content": reply}]
-        _trim()
+        _trim(session)
         return reply
 
-    def _finish_pending(allowed):
+    def _finish_pending(session, allowed):
         pending_write = session["pending"]
         session["pending"] = None
         name, argument, original = pending_write
@@ -263,7 +296,7 @@ def create_app(chat_fn=None, model=None):
             {"role": "user", "content": f"(approved {name})"},
             {"role": "assistant", "content": reply},
         ]
-        _trim()
+        _trim(session)
         return reply
 
     @app.get("/", response_class=HTMLResponse)
@@ -271,15 +304,18 @@ def create_app(chat_fn=None, model=None):
         return page_html()
 
     @app.post("/api/chat")
-    def api_chat(body: ChatIn, request: Request):
+    def api_chat(body: ChatIn, request: Request, response: Response):
         if _rate_limited(request):
             return JSONResponse(status_code=429, content={
                 "error": "Slow down: this demo allows "
                          f"{RATE_LIMIT} messages per hour per visitor."})
+        token, session, is_new = _visitor_session(request)
+        if is_new:
+            _set_session_cookie(response, token)
         text = body.message.strip()
         try:
             if session["pending"] is not None:
-                reply = _finish_pending(text.lower() == "yes")
+                reply = _finish_pending(session, text.lower() == "yes")
                 return {"reply": reply, "pending_approval": False}
             lowered = text.lower()
             if lowered == "/reset":
@@ -288,7 +324,7 @@ def create_app(chat_fn=None, model=None):
             if lowered == "/tools":
                 return {"reply": "Tools: " + ", ".join(sorted(TOOLS)),
                         "pending_approval": False}
-            reply = _ask(text)
+            reply = _ask(session, text)
             return {"reply": reply, "pending_approval": False}
         except PendingApproval as exc:
             shown = (exc.argument or "").strip()
@@ -300,7 +336,10 @@ def create_app(chat_fn=None, model=None):
                               "Reply yes to allow, anything else cancels."),
                     "pending_approval": True}
         except ChatError as exc:
-            return JSONResponse(status_code=502, content={"error": str(exc)})
+            error = JSONResponse(status_code=502, content={"error": str(exc)})
+            if is_new:
+                _set_session_cookie(error, token)
+            return error
 
     return app
 

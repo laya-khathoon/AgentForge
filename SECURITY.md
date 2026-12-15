@@ -19,7 +19,12 @@ AgentForge runs on your own computer and is built to stay there.
 
 The hosted demo talks to an OpenAI-compatible API instead of local Ollama, so
 messages leave the machine and go to that provider. Notes saved there sit on the
-host's temporary disk and disappear when the server restarts. Keep the API key
+host's temporary disk and disappear when the server restarts.
+
+Every visitor gets their own conversation: the chat history and any pending
+approval are held behind an HttpOnly session cookie, never shared with another
+visitor. With `AGENTFORGE_PUBLIC=1` each address is also limited to 20 messages
+an hour, so one visitor cannot use up the model's free quota. Keep the API key
 in the host's private settings, never in the repository.
 
 ## Reporting a problem

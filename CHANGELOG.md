@@ -2,6 +2,16 @@
 
 Milestones of the build, newest first. The roadmap lives in ROADMAP.md.
 
+## 2026-12-15 - One conversation per visitor in the web UI
+
+The web UI kept a single chat history and a single pending approval for every
+visitor, so on the hosted demo one person's message could appear in the next
+person's conversation and one person could approve another person's write.
+Each visitor now gets their own conversation behind an HttpOnly session
+cookie, and the store is bounded so it cannot grow without limit. Seven new
+tests cover the isolation, the cookie, an unknown cookie and the oldest-visitor
+drop; the suite is 368 tests in 73 files.
+
 ## 2026-12-14 - Roman numerals, contact extraction and line sorting
 
 Three more read-only tools, all standard library. `roman_numerals` turns 1987
