@@ -2,6 +2,18 @@
 
 Milestones of the build, newest first. The roadmap lives in ROADMAP.md.
 
+## 2026-12-15 - A regex extractor as the twenty-third tool
+
+`regex_extract` takes a pattern, then the text to search, and answers with the
+matches it found, each once and in the order they appeared. The pattern cannot
+contain a space, so the text can be any length; a pattern over 200 characters
+and a text over 4000 are refused, an invalid pattern is reported as invalid
+rather than raising, and more than twenty matches are counted and then cut
+off. Nothing is fetched and nothing is written. Eleven offline tests cover the
+matches, the repeats, an empty result, a bad pattern, the two length limits and
+the cap. The tool-count prompt tests now count up to twenty-three, and the
+suite is 379 tests in 74 files.
+
 ## 2026-12-15 - One conversation per visitor in the web UI
 
 The web UI kept a single chat history and a single pending approval for every
