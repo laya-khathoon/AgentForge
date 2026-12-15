@@ -2,6 +2,16 @@
 
 Milestones of the build, newest first. The roadmap lives in ROADMAP.md.
 
+## 2026-12-15 - Base64 encode and decode as the twenty-fourth tool
+
+`base64_codec` takes `encode` or `decode` and then the text, and answers with
+the base64 form or with the text it decodes back to. Decoding refuses anything
+that is not valid base64 (including missing padding and stray characters) and
+says so instead of raising; bytes that are not text come back as their hex so
+nothing is lost. The text is capped at 20000 characters. Eleven offline tests
+cover the round trip, the refusals and the hex fallback. The tool-count prompt
+tests now count up to twenty-four, and the suite is 390 tests in 75 files.
+
 ## 2026-12-15 - A regex extractor as the twenty-third tool
 
 `regex_extract` takes a pattern, then the text to search, and answers with the
