@@ -1,4 +1,5 @@
 """Registry of tools the agent may use. Only names listed here can ever run."""
+from app.tools.base64_codec import base64_codec
 from app.tools.base_convert import base_convert
 from app.tools.calculator import calculate
 from app.tools.clock import get_current_time
@@ -52,6 +53,7 @@ TOOLS = {
     "ip_check": ip_check,
     "url_parts": url_parts,
     "hash_text": hash_text,
+    "base64_codec": base64_codec,
     "slugify": slugify,
     "roman_numerals": roman_numerals,
     "extract_contacts": extract_contacts,
