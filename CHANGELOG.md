@@ -2,6 +2,19 @@
 
 Milestones of the build, newest first. The roadmap lives in ROADMAP.md.
 
+## 2026-12-15 - regex_extract now matches in bounded time
+
+The tool ran Python's `re` module over a pasted pattern, which a crafted
+pattern can push into runaway backtracking: the input caps limited the damage
+but did not remove it, and `re` has no timeout. The matcher is now a small
+forward scan over a deliberately simple pattern language - characters, the
+escapes `\d \D \w \W \s \S \n \t \r`, classes with ranges and negation,
+`.`, the anchors `^` and `$`, and one quantifier per piece up to 20. Groups and
+alternation are refused, which is the shape every runaway pattern needs, and a
+step budget stops anything still expensive with a plain message instead of
+hanging. Same tool, same eleven tests, rewritten for the new refusals; the
+suite is still 390 tests in 75 files.
+
 ## 2026-12-15 - Base64 encode and decode as the twenty-fourth tool
 
 `base64_codec` takes `encode` or `decode` and then the text, and answers with
