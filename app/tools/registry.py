@@ -9,6 +9,7 @@ from app.tools.hash_text import hash_text
 from app.tools.ip_check import ip_check
 from app.tools.json_check import json_check
 from app.tools.percent_change import percent_change
+from app.tools.regex_extract import regex_extract
 from app.tools.roman_numerals import roman_numerals
 from app.tools.slugify import slugify
 from app.tools.sort_lines import sort_lines
@@ -55,6 +56,7 @@ TOOLS = {
     "roman_numerals": roman_numerals,
     "extract_contacts": extract_contacts,
     "sort_lines": sort_lines,
+    "regex_extract": regex_extract,
     "list_notes": list_notes,
     "read_note": read_note,
     "save_note": save_note,
