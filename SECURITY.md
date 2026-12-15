@@ -6,7 +6,7 @@ AgentForge runs on your own computer and is built to stay there.
 
 - Read files inside the project folder only. The reader refuses paths that resolve outside it.
 - Write one thing: a new note file in `notes/`, and only after you type `yes` at the approval prompt.
-- Call the twenty-three tools listed in `app/tools/registry.py`. Nothing else is reachable.
+- Call the twenty-four tools listed in `app/tools/registry.py`. Nothing else is reachable.
 
 ## What it cannot do
 
