@@ -5,7 +5,7 @@ from app.tools.registry import WRITE_TOOLS, ToolError, run_tool
 MAX_TOOL_CALLS = 3
 
 TOOL_PROMPT = (
-    "You have twenty-two tools. "
+    "You have twenty-three tools. "
     "get_current_time: no argument, tells the current local date and time. "
     "calculate: argument is one arithmetic expression, e.g. TOOL: calculate 2 + 3 * 4. "
     "read_project_file: argument is a path inside this project, e.g. TOOL: read_project_file README.md . "
@@ -23,6 +23,9 @@ TOOL_PROMPT = (
     "and links it contains, e.g. TOOL: extract_contacts write to a@b.com . "
     "sort_lines: argument is text with one item per line, answers with the lines "
     "sorted and repeats dropped, e.g. TOOL: sort_lines b, a on separate lines . "
+    "regex_extract: argument is a pattern with no spaces, then a space, then the text "
+    "to search, answers with the matches it found, "
+    "e.g. TOOL: regex_extract \\d{4} paid on 2026-12-15 . "
     "hash_text: argument is some text, answers with its SHA-256 fingerprint, "
     "e.g. TOOL: hash_text hello world . "
     "url_parts: argument is a full URL, answers with its scheme, host, path and query keys "
