@@ -2,7 +2,8 @@
 
 A local-first AI assistant built in Python. **Status: tool-using chat milestone.**
 It sends messages to a model running in Ollama on your computer, keeps a short
-conversation in memory, and can use twenty-four tools: time, calculator,
+conversation in memory, and can use twenty-six tools: time, calculator,
+`case_convert`, `duration_format`,
 read-only file reader, word count, word frequency, unit conversion, date
 difference, date arithmetic, percent change, `stats`, `base_convert`,
 `json_check`, `slugify`, `roman_numerals`, `extract_contacts`, `sort_lines`,
@@ -244,7 +245,7 @@ From the project folder:
 python -m pytest -q
 ```
 
-The suite is 390 tests in 75 files. They use mock responses and need no
+The suite is 422 tests in 80 files. They use mock responses and need no
 running Ollama and no model download. They
 cover the HTTP request format, reply parsing, server failures, conversation
 history, reset/exit behavior, the model option, the tool parser, the
