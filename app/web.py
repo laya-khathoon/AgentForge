@@ -63,7 +63,8 @@ PAGE = """<!doctype html>
          background:var(--bg); color:var(--text); min-height:100vh;
          display:flex; flex-direction:column; }
   header { display:flex; align-items:center; gap:10px; padding:14px 20px;
-           background:var(--panel); border-bottom:1px solid var(--line); }
+           background:var(--panel); border-bottom:1px solid var(--line);
+           position:sticky; top:0; z-index:5; }
   .dot { width:9px; height:9px; border-radius:50%; background:#22c55e; flex:none; }
   header h1 { font-size:16px; margin:0; letter-spacing:.2px; }
   header small { color:var(--muted); font-weight:400; font-size:13px; }
@@ -79,7 +80,9 @@ PAGE = """<!doctype html>
   .row.bot .who { background:var(--panel-2); color:var(--muted); }
   .msg { max-width:70ch; padding:11px 14px; border-radius:var(--radius);
          white-space:pre-wrap; word-break:break-word; background:var(--panel);
-         border:1px solid var(--line); }
+         border:1px solid var(--line); box-shadow:0 1px 2px rgba(0,0,0,.10); }
+  #log:empty::before { content:"Ask a question, or pick a starter below.";
+         align-self:center; margin:auto; color:var(--muted); font-size:14px; }
   .row.you .msg { background:var(--you); border-color:transparent; color:#fff; }
   .sys { align-self:center; color:var(--muted); font-size:13px; text-align:center; }
   .chips { display:flex; flex-wrap:wrap; gap:8px; padding:10px 0 2px; }
@@ -90,13 +93,18 @@ PAGE = """<!doctype html>
   textarea { flex:1; resize:none; min-height:48px; max-height:160px; padding:12px 14px;
              border-radius:12px; border:1px solid var(--line); background:var(--panel);
              color:var(--text); font:inherit; }
+  textarea:focus { border-color:var(--accent); outline:none;
+                   box-shadow:0 0 0 3px var(--accent-soft); }
   button.send { padding:0 20px; border-radius:12px; border:0; background:var(--accent);
                 color:#fff; font-weight:600; cursor:pointer; }
+  button.send:hover:not(:disabled) { filter:brightness(1.08); }
   button.send:disabled { opacity:.5; cursor:not-allowed; }
   .hint { color:var(--muted); font-size:12px; padding-top:6px; }
   .sr { position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden; }
   :focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
-  @media (max-width:600px) { main { padding:12px; } .msg { max-width:100%; } }
+  @media (max-width:600px) { main { padding:12px; } .msg { max-width:100%; }
+    .chips { flex-wrap:nowrap; overflow-x:auto; scroll-snap-type:x proximity; }
+    .chip { flex:none; scroll-snap-align:start; } }
   @media (prefers-reduced-motion: reduce) { * { transition:none !important; } }
 </style>
 </head>
