@@ -6,6 +6,7 @@ from app.tools.case_convert import case_convert
 from app.tools.clock import get_current_time
 from app.tools.date_add import date_add
 from app.tools.date_diff import date_diff
+from app.tools.duration_format import duration_format
 from app.tools.extract_contacts import extract_contacts
 from app.tools.hash_text import hash_text
 from app.tools.ip_check import ip_check
@@ -47,6 +48,7 @@ TOOLS = {
     "word_frequency": word_frequency,
     "unit_convert": unit_convert,
     "date_diff": date_diff,
+    "duration_format": duration_format,
     "date_add": date_add,
     "percent_change": percent_change,
     "stats": stats,
