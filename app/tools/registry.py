@@ -2,6 +2,7 @@
 from app.tools.base64_codec import base64_codec
 from app.tools.base_convert import base_convert
 from app.tools.calculator import calculate
+from app.tools.case_convert import case_convert
 from app.tools.clock import get_current_time
 from app.tools.date_add import date_add
 from app.tools.date_diff import date_diff
@@ -40,6 +41,7 @@ def _clock(_argument=None):
 TOOLS = {
     "get_current_time": _clock,
     "calculate": calculate,
+    "case_convert": case_convert,
     "read_project_file": read_project_file,
     "word_count": word_count,
     "word_frequency": word_frequency,

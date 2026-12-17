@@ -5,9 +5,11 @@ from app.tools.registry import WRITE_TOOLS, ToolError, run_tool
 MAX_TOOL_CALLS = 3
 
 TOOL_PROMPT = (
-    "You have twenty-four tools. "
+    "You have twenty-five tools. "
     "get_current_time: no argument, tells the current local date and time. "
     "calculate: argument is one arithmetic expression, e.g. TOOL: calculate 2 + 3 * 4. "
+    "case_convert: argument is a style - snake, kebab, camel or title - a colon and some text, "
+    "e.g. TOOL: case_convert snake: Hello World . "
     "read_project_file: argument is a path inside this project, e.g. TOOL: read_project_file README.md . "
     "word_count: argument is some text, e.g. TOOL: word_count good morning everyone. "
     "unit_convert: argument is a number, a unit, 'to' and a unit, e.g. TOOL: unit_convert 5 km to miles. "
