@@ -45,6 +45,15 @@ class WebPageTests(unittest.TestCase):
     def test_no_placeholder_subtitle_is_left(self):
         self.assertNotIn("__SUBTITLE__", page_html())
 
+    def test_empty_conversation_shows_a_starter_hint(self):
+        self.assertIn("Ask a question, or pick a starter below.", page_html())
+
+    def test_the_header_stays_visible_while_the_log_scrolls(self):
+        self.assertIn("position:sticky", page_html())
+
+    def test_the_text_box_shows_a_focus_ring(self):
+        self.assertIn("textarea:focus", page_html())
+
 
 if __name__ == "__main__":
     unittest.main()
