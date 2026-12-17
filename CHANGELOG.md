@@ -19,7 +19,7 @@ twenty-five.
 minutes and seconds, leaving out the units that are zero. Thousands separators
 are accepted, a decimal, a negative number and anything over a billion seconds
 are refused with a sentence, and zero still reads as a duration. Twelve offline
-tests cover the results and the refusals. The suite is 422 tests in 80 files.
+tests cover the results and the refusals. The suite is 426 tests in 81 files.
 
 ## 2026-12-15 - regex_extract now matches in bounded time
 

@@ -245,7 +245,7 @@ From the project folder:
 python -m pytest -q
 ```
 
-The suite is 422 tests in 80 files. They use mock responses and need no
+The suite is 426 tests in 81 files. They use mock responses and need no
 running Ollama and no model download. They
 cover the HTTP request format, reply parsing, server failures, conversation
 history, reset/exit behavior, the model option, the tool parser, the
