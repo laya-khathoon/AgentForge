@@ -2,6 +2,25 @@
 
 Milestones of the build, newest first. The roadmap lives in ROADMAP.md.
 
+## 2026-12-17 - A case converter as the twenty-fifth tool
+
+`case_convert` takes a style - snake, kebab, camel or title - a colon and some
+text, and answers with the text rewritten in that style. Punctuation runs
+collapse to one separator, digits stay, accents fold to plain letters, and the
+input is capped at 200 characters. An unknown style, a missing colon and text
+that is only symbols each get a plain sentence back instead of an exception.
+Seventeen offline tests cover the four styles, the punctuation and accent
+handling, and the refusals. The tool-count prompt tests now count up to
+twenty-five.
+
+## 2026-12-17 - A duration reader as the twenty-sixth tool
+
+`duration_format` takes a whole number of seconds and answers with hours,
+minutes and seconds, leaving out the units that are zero. Thousands separators
+are accepted, a decimal, a negative number and anything over a billion seconds
+are refused with a sentence, and zero still reads as a duration. Twelve offline
+tests cover the results and the refusals. The suite is 422 tests in 80 files.
+
 ## 2026-12-15 - regex_extract now matches in bounded time
 
 The tool ran Python's `re` module over a pasted pattern, which a crafted
