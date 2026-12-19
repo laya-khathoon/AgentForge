@@ -1,11 +1,12 @@
 """One answer that may use tools: ask the model, run requested tools, ask again."""
 from app.agent.parser import parse_tool_request
-from app.tools.registry import WRITE_TOOLS, ToolError, run_tool
+from app.agent.tool_words import number_word
+from app.tools.registry import TOOLS, WRITE_TOOLS, ToolError, run_tool
 
 MAX_TOOL_CALLS = 3
 
 TOOL_PROMPT = (
-    "You have twenty-six tools. "
+    f"You have {number_word(len(TOOLS))} tools. "
     "get_current_time: no argument, tells the current local date and time. "
     "calculate: argument is one arithmetic expression, e.g. TOOL: calculate 2 + 3 * 4. "
     "case_convert: argument is a style - snake, kebab, camel or title - a colon and some text, "
