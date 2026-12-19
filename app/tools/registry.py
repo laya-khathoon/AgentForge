@@ -5,6 +5,7 @@ from app.tools.calculator import calculate
 from app.tools.case_convert import case_convert
 from app.tools.clock import get_current_time
 from app.tools.date_add import date_add
+from app.tools.dedupe_lines import dedupe_lines
 from app.tools.date_diff import date_diff
 from app.tools.duration_format import duration_format
 from app.tools.extract_contacts import extract_contacts
@@ -64,6 +65,7 @@ TOOLS = {
     "roman_numerals": roman_numerals,
     "extract_contacts": extract_contacts,
     "sort_lines": sort_lines,
+    "dedupe_lines": dedupe_lines,
     "regex_extract": regex_extract,
     "list_notes": list_notes,
     "read_note": read_note,
