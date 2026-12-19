@@ -12,7 +12,7 @@ import re
 
 _HEX = re.compile(r"^#?([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$")
 _RGB = re.compile(r"^rgb\(\s*(\d{1,3})\s*,\s*(\d{1,3})\s*,\s*(\d{1,3})\s*\)$")
-_AA_NORMAL = 4.5
+_AA_NORMAL = 4.5  # the WCAG AA ratio for normal-size text
 
 
 def _luminance(colour: tuple[int, int, int]) -> float:
@@ -86,9 +86,8 @@ def color_convert(argument: str | None = None) -> str:
         ("White", on_white, on_black, "black") if on_white >= on_black
         else ("Black", on_black, on_white, "white")
     )
-    verdict = (f"passes the {_AA_NORMAL}:1 AA level for normal text"
-               if ratio >= _AA_NORMAL else f"is below the {_AA_NORMAL}:1 AA level for normal text")
     return (f"#{red:02X}{green:02X}{blue:02X} is rgb({red}, {green}, {blue}), "
             f"hsl({hue}, {saturation}%, {lightness}%). "
-            f"{better} text reads better on it: {ratio:.1f}:1, which {verdict} "
-            f"({other} would give {worse:.1f}:1)")
+            f"{better} text reads better on it: {ratio:.1f}:1; "
+            f"{other} would give {worse:.1f}:1. "
+            f"AA for normal text needs {_AA_NORMAL}:1")
