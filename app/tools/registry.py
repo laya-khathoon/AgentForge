@@ -7,6 +7,7 @@ from app.tools.clock import get_current_time
 from app.tools.date_add import date_add
 from app.tools.dedupe_lines import dedupe_lines
 from app.tools.date_diff import date_diff
+from app.tools.timezone_convert import timezone_convert
 from app.tools.duration_format import duration_format
 from app.tools.extract_contacts import extract_contacts
 from app.tools.hash_text import hash_text
@@ -52,6 +53,7 @@ TOOLS = {
     "date_diff": date_diff,
     "duration_format": duration_format,
     "date_add": date_add,
+    "timezone_convert": timezone_convert,
     "percent_change": percent_change,
     "stats": stats,
     "base_convert": base_convert,
