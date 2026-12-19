@@ -3,6 +3,7 @@ from app.tools.base64_codec import base64_codec
 from app.tools.base_convert import base_convert
 from app.tools.calculator import calculate
 from app.tools.case_convert import case_convert
+from app.tools.color_convert import color_convert
 from app.tools.clock import get_current_time
 from app.tools.date_add import date_add
 from app.tools.dedupe_lines import dedupe_lines
@@ -28,6 +29,7 @@ from app.tools.unit_convert import unit_convert
 from app.tools.url_parts import url_parts
 from app.tools.word_count import word_count
 from app.tools.word_frequency import word_frequency
+from app.tools.weekday_of_date import weekday_of_date
 
 
 # Tools that change something. They only run after the user types yes.
@@ -53,6 +55,7 @@ TOOLS = {
     "date_diff": date_diff,
     "duration_format": duration_format,
     "date_add": date_add,
+    "weekday_of_date": weekday_of_date,
     "timezone_convert": timezone_convert,
     "percent_change": percent_change,
     "stats": stats,
@@ -63,6 +66,7 @@ TOOLS = {
     "url_parts": url_parts,
     "hash_text": hash_text,
     "base64_codec": base64_codec,
+    "color_convert": color_convert,
     "slugify": slugify,
     "roman_numerals": roman_numerals,
     "extract_contacts": extract_contacts,
