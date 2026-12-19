@@ -2,14 +2,14 @@
 
 A local-first AI assistant built in Python. **Status: tool-using chat milestone.**
 It sends messages to a model running in Ollama on your computer, keeps a short
-conversation in memory, and can use twenty-six tools: time, calculator,
+conversation in memory, and can use thirty-one tools: time, calculator,
 `case_convert`, `duration_format`,
 read-only file reader, word count, word frequency, unit conversion, date
-difference, date arithmetic, percent change, `stats`, `base_convert`,
-`json_check`, `slugify`, `roman_numerals`, `extract_contacts`, `sort_lines`,
-`regex_extract`, `base64_codec`,
-`hash_text`, `url_parts`, `ip_check`, `list_notes`, `read_note`, and
-`save_note`. Only `save_note` writes (a new file in `notes/`), and only after you
+difference, date arithmetic, time zone conversion, percent change, `stats`,
+`base_convert`, `json_check`, `json_format`, `slugify`, `roman_numerals`,
+`extract_contacts`, `sort_lines`, `dedupe_lines`, `regex_extract`,
+`base64_codec`, `hash_text`, `url_parts`, `ip_check`, `color_convert`,
+`weekday_of_date`, `list_notes`, `read_note`, and `save_note`. Only `save_note` writes (a new file in `notes/`), and only after you
 type yes. It is not an autonomous agent yet: it cannot browse or run commands.
 
 ## What you need
@@ -209,6 +209,27 @@ Current tools:
   `notes/` folder, never overwrites, refuses folders and odd names, and keeps
   notes under 2000 characters. `notes/` is in `.gitignore`.
 
+- `json_format` - argument is a JSON text, or `minify` and then the JSON, for
+  example `TOOL: json_format {"a": 1}`. Replies with the text laid out with two
+  spaces of indent, or on one line when asked to minify, and names the
+  top-level shape. A parse failure comes back with the line and column.
+- `dedupe_lines` - argument is text with one item per line, for example
+  `TOOL: dedupe_lines one item per line`. Replies with the lines in the order
+  given, the repeats dropped, and the repeated items with their counts.
+  `sort_lines` sorts; this one keeps your order.
+- `timezone_convert` - argument is `<date> <time> in <zone> to <zone>`, for
+  example `TOOL: timezone_convert 2026-12-19 21:57 in Asia/Kolkata to UTC`.
+  Replies with the same moment in the target zone, the weekday there, whether
+  the day moved, and both offsets. `now` is accepted, and daylight saving comes
+  from the machine's zone database.
+- `color_convert` - argument is a hex colour or `rgb(r, g, b)`, for example
+  `TOOL: color_convert #1f6feb`. Replies with the other form, the HSL values,
+  and the contrast of white and of black text, so choosing a button's text
+  colour is a decision with a number behind it.
+- `weekday_of_date` - argument is a date as YYYY-MM-DD or the word `today`, for
+  example `TOOL: weekday_of_date 2026-12-19`. Replies with the weekday, the day
+  of the year, the ISO week and the days left in the year.
+
 Try them: ask "what time is it?", "what is 128 times 46?", or
 "summarize the README file", "how many words are in this sentence?", or "convert 5 km to miles".
 
@@ -245,7 +266,7 @@ From the project folder:
 python -m pytest -q
 ```
 
-The suite is 426 tests in 81 files. They use mock responses and need no
+The suite is 469 tests in 88 files. They use mock responses and need no
 running Ollama and no model download. They
 cover the HTTP request format, reply parsing, server failures, conversation
 history, reset/exit behavior, the model option, the tool parser, the
