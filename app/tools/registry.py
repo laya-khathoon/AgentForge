@@ -11,6 +11,7 @@ from app.tools.extract_contacts import extract_contacts
 from app.tools.hash_text import hash_text
 from app.tools.ip_check import ip_check
 from app.tools.json_check import json_check
+from app.tools.json_format import json_format
 from app.tools.percent_change import percent_change
 from app.tools.regex_extract import regex_extract
 from app.tools.roman_numerals import roman_numerals
@@ -54,6 +55,7 @@ TOOLS = {
     "stats": stats,
     "base_convert": base_convert,
     "json_check": json_check,
+    "json_format": json_format,
     "ip_check": ip_check,
     "url_parts": url_parts,
     "hash_text": hash_text,
