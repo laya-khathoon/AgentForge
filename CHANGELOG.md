@@ -2,6 +2,25 @@
 
 Milestones of the build, newest first. The roadmap lives in ROADMAP.md.
 
+## 2026-12-19 - Five more tools, and a tool count that maintains itself
+
+`json_format` lays a JSON text out with two spaces of indent or squeezes it onto
+one line, and reports the top-level shape and size. `dedupe_lines` keeps the
+order lines were given in while dropping repeats, and names the repeated items
+with their counts. `timezone_convert` answers `<date> <time> in <zone> to
+<zone>` with the same moment in the target zone, the weekday there, whether the
+day moved, and both offsets, taking daylight saving from the machine's zone
+database. `color_convert` takes a hex colour or `rgb(r, g, b)` and answers with
+the other form, the HSL values and the contrast of white and of black text
+against it. `weekday_of_date` gives the weekday, day of the year, ISO week and
+days left for a date, or for today. The registry now lists thirty-one tools.
+
+The prompt used to spell the count in a literal and four test files each kept
+their own 26-entry number map, so every new tool meant five edits that had to
+agree. `app/agent/tool_words.py` now spells the count, the prompt reads it from
+the registry and the tests read the same helper. The suite is 469 tests in 88
+files.
+
 ## 2026-12-17 - A case converter as the twenty-fifth tool
 
 `case_convert` takes a style - snake, kebab, camel or title - a colon and some
