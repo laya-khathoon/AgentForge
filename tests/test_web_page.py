@@ -30,6 +30,11 @@ class WebPageTests(unittest.TestCase):
         self.assertIn('role="log"', page)
         self.assertIn('aria-live="polite"', page)
 
+    def test_each_reply_can_be_copied_with_one_button(self):
+        page = page_html()
+        self.assertIn("setAttribute('aria-label', 'Copy reply')", page)
+        self.assertIn("navigator.clipboard.writeText", page)
+
     def test_text_box_has_a_label(self):
         self.assertIn('<label class="sr" for="t">', page_html())
 

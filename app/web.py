@@ -85,6 +85,10 @@ PAGE = """<!doctype html>
          align-self:center; margin:auto; color:var(--muted); font-size:14px; }
   .row.you .msg { background:var(--you); border-color:transparent; color:#fff; }
   .sys { align-self:center; color:var(--muted); font-size:13px; text-align:center; }
+  .copy { flex:none; border:1px solid var(--line); background:transparent;
+          color:var(--muted); border-radius:8px; padding:4px 8px; font-size:12px;
+          cursor:pointer; align-self:center; }
+  .copy:hover { color:var(--text); border-color:var(--accent); }
   .chips { display:flex; flex-wrap:wrap; gap:8px; padding:10px 0 2px; }
   .chip { border:1px solid var(--line); background:var(--panel); color:var(--text);
           border-radius:999px; padding:6px 12px; font-size:13px; cursor:pointer; }
@@ -139,7 +143,24 @@ function add(text, cls) {
   who.textContent = cls === 'you' ? 'You' : 'AF';
   const msg = document.createElement('div');
   msg.className = 'msg'; msg.textContent = text;
-  row.append(who, msg); log.appendChild(row); log.scrollTop = log.scrollHeight;
+  row.append(who, msg);
+  if (cls === 'bot') {
+    const copy = document.createElement('button');
+    copy.type = 'button'; copy.className = 'copy';
+    copy.setAttribute('aria-label', 'Copy reply');
+    copy.textContent = 'Copy';
+    copy.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(msg.textContent);
+        copy.textContent = 'Copied';
+      } catch (err) {
+        copy.textContent = 'Press Ctrl+C';
+      }
+      setTimeout(() => { copy.textContent = 'Copy'; }, 1500);
+    });
+    row.append(copy);
+  }
+  log.appendChild(row); log.scrollTop = log.scrollHeight;
   return msg;
 }
 function note(text) {
