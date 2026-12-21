@@ -64,6 +64,16 @@ TOOL_PROMPT = (
     "save_note: argument is a note name ending in .md or .txt, a colon and the text, "
     "e.g. TOOL: save_note ideas.md: finish phase 4 . It saves a new note and never overwrites; "
     "the user must type yes before it runs. "
+    "csv_to_json: argument is CSV text with the column names on the first line, "
+    "answers with the rows as a JSON list, e.g. TOOL: csv_to_json name,age then Laya,21 . "
+    "number_to_words: argument is a whole number, answers with it written in English "
+    "words, e.g. TOOL: number_to_words 1234 . "
+    "duration_parse: argument is a duration written with units, answers with the number "
+    "of seconds, e.g. TOOL: duration_parse 1h30m . "
+    "isbn_check: argument is an ISBN-10 or ISBN-13, answers whether its checksum holds "
+    "and which length it read, e.g. TOOL: isbn_check 978-3-16-148410-0 . "
+    "cron_explain: argument is a five-field cron line, answers with what each field means, "
+    "e.g. TOOL: cron_explain 30 3 * * 1 . "
     "To use a tool, reply with exactly: TOOL: tool_name argument . Otherwise answer normally."
 )
 
