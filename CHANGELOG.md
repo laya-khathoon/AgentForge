@@ -2,6 +2,15 @@
 
 Milestones of the build, newest first. The roadmap lives in ROADMAP.md.
 
+## 2026-12-21
+
+Five more read-only tools, each with its own tests: `csv_to_json` turns CSV text
+into JSON rows, `number_to_words` writes a whole number out in English,
+`duration_parse` reads `1h30m` back as seconds (the inverse of
+`duration_format`), `isbn_check` verifies an ISBN-10 or ISBN-13 checksum, and
+`cron_explain` says what each field of a five-field cron line means. The
+registry now lists thirty-six tools and the suite is 530 tests in 93 files.
+
 ## 2026-12-19 - Five more tools, and a tool count that maintains itself
 
 `json_format` lays a JSON text out with two spaces of indent or squeezes it onto
