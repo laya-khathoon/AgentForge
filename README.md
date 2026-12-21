@@ -2,14 +2,15 @@
 
 A local-first AI assistant built in Python. **Status: tool-using chat milestone.**
 It sends messages to a model running in Ollama on your computer, keeps a short
-conversation in memory, and can use thirty-one tools: time, calculator,
+conversation in memory, and can use thirty-six tools: time, calculator,
 `case_convert`, `duration_format`,
 read-only file reader, word count, word frequency, unit conversion, date
 difference, date arithmetic, time zone conversion, percent change, `stats`,
 `base_convert`, `json_check`, `json_format`, `slugify`, `roman_numerals`,
 `extract_contacts`, `sort_lines`, `dedupe_lines`, `regex_extract`,
 `base64_codec`, `hash_text`, `url_parts`, `ip_check`, `color_convert`,
-`weekday_of_date`, `list_notes`, `read_note`, and `save_note`. Only `save_note` writes (a new file in `notes/`), and only after you
+`weekday_of_date`, `list_notes`, `read_note`, `save_note`, `csv_to_json`,
+`number_to_words`, `duration_parse`, `isbn_check`, and `cron_explain`. Only `save_note` writes (a new file in `notes/`), and only after you
 type yes. It is not an autonomous agent yet: it cannot browse or run commands.
 
 ## What you need
@@ -266,7 +267,7 @@ From the project folder:
 python -m pytest -q
 ```
 
-The suite is 469 tests in 88 files. They use mock responses and need no
+The suite is 530 tests in 93 files. They use mock responses and need no
 running Ollama and no model download. They
 cover the HTTP request format, reply parsing, server failures, conversation
 history, reset/exit behavior, the model option, the tool parser, the
